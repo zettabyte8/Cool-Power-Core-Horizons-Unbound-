@@ -1,0 +1,79 @@
+{
+  "system_name": "Cool Power Core (CPC-Mk4.6)",
+  "revision": "Mk4.6",
+  "timestamp_utc": "2026-11-29T21:06:00Z",
+  "location_anchor": "Seattle / Tacoma Maritime & Freight Corridor, WA, USA",
+  "governance_mandate": {
+    "strict_remediation_only": true,
+    "virgin_ecosystem_extraction_prohibited": true,
+    "hardware_lockout_code": "ERR-P05 (<10 ms optical LIBS trigger)"
+  },
+  "cfd_plasma_kinetics": {
+    "coanda_swirl_number": 0.84,
+    "vortex_core_pressure_kPa": 28.4,
+    "cavitation_number_sigma": 0.42,
+    "aerosol_sauter_diameter_um": 4.2,
+    "reduced_electric_field_Td": 145.0,
+    "mean_electron_energy_eV": 3.8,
+    "ozone_yield_g_per_hr": 0.84,
+    "hydroxyl_radical_density_cm3": 1850000000000000.0,
+    "tar_pah_cracking_efficiency_pct": 98.4
+  },
+  "seattle_tacoma_regional_blueprint": {
+    "total_pods": 75,
+    "nodes": {
+      "drayage_trucks": {
+        "pods": 25,
+        "net_power_MWh_yr": 80.44,
+        "water_L_yr": 34450,
+        "payback_yr": 0.81
+      },
+      "marine_vessels": {
+        "pods": 40,
+        "net_power_MWh_yr": 142.56,
+        "water_L_yr": 61056,
+        "payback_yr": 0.85
+      },
+      "tacoma_micro_plant": {
+        "pods": 10,
+        "net_power_MWh_yr": 48.5,
+        "water_L_yr": 16960,
+        "payback_yr": 0.88
+      }
+    },
+    "total_net_power_MWh_yr": 271.5,
+    "total_distilled_water_L_yr": 112466,
+    "co2e_abatement_t_yr": 474.81,
+    "net_capex_after_45pct_grant_usd": 117563,
+    "blended_simple_payback_yr": 0.84
+  },
+  "verified_equations_M77_M80": [
+    "M-77",
+    "M-78",
+    "M-79",
+    "M-80"
+  ],
+  "cumulative_verified_equations": 80,
+  "revision_lineage": [
+    "Mk0",
+    "Mk1",
+    "Mk2",
+    "Mk3.0",
+    "Mk3.1",
+    "Mk3.2",
+    "Mk3.3",
+    "Mk3.4",
+    "Mk3.5",
+    "Mk3.6",
+    "Mk3.7",
+    "Mk3.8",
+    "Mk3.9",
+    "Mk4.0",
+    "Mk4.1",
+    "Mk4.2",
+    "Mk4.3",
+    "Mk4.4",
+    "Mk4.5",
+    "Mk4.6"
+  ]
+}

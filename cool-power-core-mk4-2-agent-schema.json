@@ -1,0 +1,42 @@
+{
+  "system_name": "Cool Power Core (CPC)",
+  "revision": "Mk4.2",
+  "date": "2026-11-29",
+  "remediation_mandate": "Strict anthropogenic waste, pollution, mineral tailings, and exhaust remediation; virgin timber locked out via optical plasma spectroscopy (ERR-P05).",
+  "lineage_summary": [
+    "Mk0: Water-only prototype (-47.0 W net deficit)",
+    "Mk1: Dual-mode pellet/powder fuel + 90C reservoir + 33.6 kV plasma + 50 Hz free-piston alternators (500 W net)",
+    "Mk2-Mk3.5: Earth/Mars/Lunar fuels, 15 W waste-heat pelletizer, mineral rock fuel, zero-backpressure Coanda exhaust coupling (495 W net)",
+    "Mk3.6-Mk4.1: 5 pellet recipes, 25,000-hr wear schedule, OpenSCAD 3D suite, C++17 100 Hz ECU, 50x pod micro-plant, PCB BOM, Python HIL simulator, KiCad netlist, 75-pod Seattle/Tacoma pilot",
+    "Mk4.2: Production KiCad .kicad_pcb board file, EPA DERA grant + carbon/plastic credit model, and cryptographic fleet telemetry API"
+  ],
+  "math_audit_log": {
+    "M-59": {
+      "metric": "PCB Slotted Creepage",
+      "value": 104.0,
+      "unit": "mm",
+      "safety_factor": 3.1
+    },
+    "M-60": {
+      "metric": "Post-Grant Payback",
+      "value": 1.09,
+      "unit": "years"
+    },
+    "M-61": {
+      "metric": "Annual Verified CO2e Abatement",
+      "value": 474.81,
+      "unit": "t CO2e/yr"
+    },
+    "M-62": {
+      "metric": "1,580-Pod Telemetry Bandwidth",
+      "value": 79.0,
+      "unit": "KB/s",
+      "daily_gb": 6.51
+    },
+    "M-63": {
+      "metric": "Grant + Credit Simple Payback",
+      "value": 0.84,
+      "unit": "years"
+    }
+  }
+}

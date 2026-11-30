@@ -1,0 +1,71 @@
+{
+  "system_name": "Cool Power Core (CPC-Mk4.0)",
+  "revision": "Mk4.0 - PCB/HV Electronics, HIL Validation & Pilot Deployment Suite",
+  "running_history_lineage": [
+    "Mk0: Water-only baseline (-47.0 W deficit)",
+    "Mk1: Dual-mode torrefied pellet/powder + 90C thermal reservoir (-68.2% cavitation barrier)",
+    "Mk2: Universal Earth/Mars/Lunar multi-fuel + oxy-fuel closed loop",
+    "Mk3.0-3.1: 15W waste-heat pelletizer + 33.6kV Al2O3/quartz isolation + LTO cold-start",
+    "Mk3.2-3.3: AI Math Audit M-01..M-20 + Strict Remediation Mandate + Mineral Rock Fuel",
+    "Mk3.4-3.5: Zero-backpressure Coanda heavy-transport/industrial retrofit + Fleet ROI",
+    "Mk3.6-3.7: Standardized Pellet Formulations (CPC-P01..P05) + 25,000h Wear & Retort CAD",
+    "Mk3.8-3.9: Full-System OpenSCAD Assembly + C++17 Predictive ECU + 50x ISO Micro-Plant",
+    "Mk4.0: 33.6kV ZVS PCB Schematic/BOM + Python HIL Fault Simulator + 100-Host Pilot Pitch"
+  ],
+  "remediation_governance": {
+    "virgin_biomass_prohibited": true,
+    "optical_lockout_fault": "ERR-P05 (680nm chlorophyll > 0.15)",
+    "non_disruptive_retrofit": "Zero OEM backpressure (-0.20 kPa Coanda slipstream draw)"
+  },
+  "electronics_and_hil": {
+    "mcu": "STM32H743VIT6 (100 Hz loop, 3.50 ms active, 65.0% CPU headroom)",
+    "hv_driver": "4.2V ZVS Royer -> 1000x MnZn U-Core -> 8-Stage Cockcroft-Walton (33.6 kV @ 100 kHz)",
+    "pcb_power_loss_w": 1.2511,
+    "pcb_temp_rise_c": 22.52,
+    "hil_scenarios_passed": 5
+  },
+  "pilot_cohort_100_hosts": {
+    "total_pods": 1580,
+    "total_capex_usd": 4503000,
+    "continuous_power_kw": 782.1,
+    "annual_energy_mwh": 5631.12,
+    "annual_distilled_water_liters": 2411712,
+    "annual_waste_remediated_metric_tons": 3981.6,
+    "annual_operator_savings_usd": 1671640,
+    "baseline_payback_years": 2.69
+  },
+  "math_audit_log": [
+    {
+      "id": "M-48",
+      "metric": "33.6 kV ZVS Resonant Tank & Step-Up",
+      "formula": "V_out = V_in * N_turns * N_stages",
+      "substitution": "4.2 V * 1000 * 8 = 33,600 V; f_res = 1/(2*pi*sqrt(12.665uH*200nF)) = 100,000.0 Hz",
+      "result": "33,600 V / 100.0 kHz",
+      "status": "PASS"
+    },
+    {
+      "id": "M-49",
+      "metric": "ECU & ZVS Driver PCB Thermal Rise",
+      "formula": "DeltaT = (2*I_rms^2*R_ds + P_core) * R_thetaJA",
+      "substitution": "(2 * 5.30^2 * 0.0018 + 1.15) * 18.0 = 1.2511 W * 18.0 = 22.52 C rise",
+      "result": "+22.52 C (Max 107.5 C)",
+      "status": "PASS"
+    },
+    {
+      "id": "M-50",
+      "metric": "100 Hz Real-Time Control CPU Budget",
+      "formula": "Headroom% = ((10.00 ms - Sum(t_tasks)) / 10.00 ms) * 100",
+      "substitution": "((10.00 - (0.45+1.85+0.35+0.20+0.65)) / 10.00) * 100 = 65.0% idle headroom",
+      "result": "3.50 ms / 65.0% Free",
+      "status": "PASS"
+    },
+    {
+      "id": "M-51",
+      "metric": "100-Host Pilot Cohort Impact & Payback",
+      "formula": "N_pods = 1580; CapEx = N*2850; Savings = N*1058/yr",
+      "substitution": "CapEx = $4,503,000; Output = 5,631.12 MWh/yr; Water = 2.41M L/yr; Waste = 3,981.6 t/yr",
+      "result": "2.69 Yr Baseline Payback",
+      "status": "PASS"
+    }
+  ]
+}

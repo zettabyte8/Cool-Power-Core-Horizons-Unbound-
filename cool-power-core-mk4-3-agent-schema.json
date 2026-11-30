@@ -1,0 +1,83 @@
+{
+  "system": "Cool Power Core (CPC-Mk4.3)",
+  "revision": "Mk4.3",
+  "timestamp_utc": "2026-11-29T20:59:00Z",
+  "governance_mandate": "Strict environmental remediation only; virgin biomass lockout enforced via optical spectroscopy (ERR-P05).",
+  "running_history_summary": {
+    "total_revisions": 17,
+    "revision_chain": [
+      "Mk0",
+      "Mk1",
+      "Mk2",
+      "Mk3",
+      "Mk3.1",
+      "Mk3.2",
+      "Mk3.3",
+      "Mk3.4",
+      "Mk3.5",
+      "Mk3.6",
+      "Mk3.7",
+      "Mk3.8",
+      "Mk3.9",
+      "Mk4.0",
+      "Mk4.1",
+      "Mk4.2",
+      "Mk4.3"
+    ],
+    "total_verified_equations": 68
+  },
+  "manufacturing_rfq": {
+    "prototype_batch_qty": 10,
+    "prototype_unit_cost_usd": 1237.5,
+    "prototype_batch_total_usd": 12375.0,
+    "pilot_500_unit_cost_usd": 985.0,
+    "commercial_msrp_usd": 2850.0,
+    "pcba_proto_usd": 192.5,
+    "pcba_pilot_usd": 152.7,
+    "critical_path_weeks": 5
+  },
+  "telemetry_ledger_api": {
+    "cohort_pods": 1580,
+    "sample_rate_hz": 0.2,
+    "packets_per_sec": 316.0,
+    "daily_raw_gb": 6.509,
+    "merkle_batch_interval_s": 60,
+    "daily_merkle_ledger_kb": 90.0,
+    "seattle_pilot_annual_credit_usd": 39454.65,
+    "seattle_pilot_annual_credits": 689.61
+  },
+  "math_audit_log_m64_m68": [
+    {
+      "id": "M-64",
+      "name": "PCBA Scaling",
+      "proto_usd": 192.5,
+      "pilot_usd": 152.7,
+      "discount_pct": 20.68
+    },
+    {
+      "id": "M-65",
+      "name": "10-Pod Prototype RFQ",
+      "unit_usd": 1237.5,
+      "batch_usd": 12375.0
+    },
+    {
+      "id": "M-66",
+      "name": "Merkle Ledger Compression",
+      "packets_per_day": 27302400,
+      "raw_gb_day": 6.509,
+      "ledger_kb_day": 90.0
+    },
+    {
+      "id": "M-67",
+      "name": "Seattle Pilot Credit Revenue",
+      "credits_yr": 689.61,
+      "revenue_usd_yr": 39454.65
+    },
+    {
+      "id": "M-68",
+      "name": "Cumulative Verification",
+      "equations": 68,
+      "revisions": 17
+    }
+  ]
+}

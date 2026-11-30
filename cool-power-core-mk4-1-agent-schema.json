@@ -1,0 +1,31 @@
+{
+  "system": "Cool Power Core (CPC-Mk4.1)",
+  "remediation_mandate": "Strictly anthropogenic waste, mineral tailings, and exhaust remediation; virgin ecosystem harvesting prohibited (ERR-P05).",
+  "pcb_layout_verification": {
+    "board_dimensions_mm": [
+      180,
+      110
+    ],
+    "hv_creepage_mm": 90.0,
+    "silicone_dielectric_safety_factor": 3.11,
+    "zvs_peak_vds_volts": 18.23
+  },
+  "seattle_tacoma_pilot_proposal": {
+    "total_pods": 75,
+    "capex_usd": 213750,
+    "annual_savings_usd": 108420,
+    "payback_years": 1.97,
+    "annual_energy_mwh": 268.25,
+    "annual_distilled_water_liters": 114819.2,
+    "annual_waste_remediated_tons": 214.8
+  },
+  "math_audit_log": [
+    "M-52",
+    "M-53",
+    "M-54",
+    "M-55",
+    "M-56",
+    "M-57",
+    "M-58"
+  ]
+}

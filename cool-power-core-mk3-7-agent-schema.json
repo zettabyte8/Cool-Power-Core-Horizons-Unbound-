@@ -1,0 +1,173 @@
+{
+  "system_id": "CPC-Mk3.7",
+  "title": "Cool Power Core - Pellet Lifecycle, Wear Schedule, Field Troubleshooting & Retort/Mill CAD",
+  "governance_mandate": "Strict environmental remediation of anthropogenic waste, pollution, and industrial tailings; virgin ecosystem harvesting prohibited.",
+  "upgrade_lineage": [
+    "Mk0",
+    "Mk1",
+    "Mk2",
+    "Mk3",
+    "Mk3.1",
+    "Mk3.2",
+    "Mk3.3",
+    "Mk3.4",
+    "Mk3.5",
+    "Mk3.6",
+    "Mk3.7"
+  ],
+  "wear_schedule_25000h": [
+    {
+      "Component_ID": "WEAR-01",
+      "Subsystem": "Pelletizer Ring Die (4-Hole)",
+      "Material_Spec": "WC-Co 10% Cobalt Tungsten Carbide (72 HRC)",
+      "Service_Interval_Poly_Plastic_hr": 14000,
+      "Service_Interval_Tire_Rubber_hr": 9500,
+      "Service_Interval_Mineral_Rock_hr": 4500,
+      "Replacements_in_25000hr_Avg": 2,
+      "Field_Swap_Time_min": 5,
+      "ECU_Wear_Trigger": "Auger drive current >1.42 A at nominal 18 RPM or pellet density <1.02 g/cm\u00b3"
+    },
+    {
+      "Component_ID": "WEAR-02",
+      "Subsystem": "Progressive Extrusion Auger",
+      "Material_Spec": "17-4 PH Stainless + 80 \u00b5m TiAlN PVD Coating",
+      "Service_Interval_Poly_Plastic_hr": 18000,
+      "Service_Interval_Tire_Rubber_hr": 12500,
+      "Service_Interval_Mineral_Rock_hr": 6250,
+      "Replacements_in_25000hr_Avg": 2,
+      "Field_Swap_Time_min": 8,
+      "ECU_Wear_Trigger": "Extrusion throughput drop >12% at fixed 18 RPM shaft speed"
+    },
+    {
+      "Component_ID": "WEAR-03",
+      "Subsystem": "Mode B Micro-Mill Conical Burrs",
+      "Material_Spec": "Y-TZP Yttria-Stabilized Zirconia Ceramic",
+      "Service_Interval_Poly_Plastic_hr": 22000,
+      "Service_Interval_Tire_Rubber_hr": 18000,
+      "Service_Interval_Mineral_Rock_hr": 10000,
+      "Replacements_in_25000hr_Avg": 1,
+      "Field_Swap_Time_min": 6,
+      "ECU_Wear_Trigger": "Optical backscatter particle sizer detects D90 > 28 \u00b5m"
+    },
+    {
+      "Component_ID": "WEAR-04",
+      "Subsystem": "Rotary Shear Cutter Blade",
+      "Material_Spec": "CPM M4 High-Speed Tool Steel (64 HRC)",
+      "Service_Interval_Poly_Plastic_hr": 12500,
+      "Service_Interval_Tire_Rubber_hr": 8500,
+      "Service_Interval_Mineral_Rock_hr": 6250,
+      "Replacements_in_25000hr_Avg": 2,
+      "Field_Swap_Time_min": 3,
+      "ECU_Wear_Trigger": "Solenoid shear pulse duration >35 ms or jagged pellet length variance >1.5 mm"
+    },
+    {
+      "Component_ID": "WEAR-05",
+      "Subsystem": "Al2O3 / Quartz Dielectric Liner & Corona Tip",
+      "Material_Spec": "99.8% Alumina + Fused Quartz + Tungsten-Iridium Tip",
+      "Service_Interval_Poly_Plastic_hr": 25000,
+      "Service_Interval_Tire_Rubber_hr": 25000,
+      "Service_Interval_Mineral_Rock_hr": 25000,
+      "Replacements_in_25000hr_Avg": 0,
+      "Field_Swap_Time_min": 15,
+      "ECU_Wear_Trigger": "Zero scheduled replacement in 25,000 hr; monitored via 33.6 kV corona leakage current"
+    },
+    {
+      "Component_ID": "WEAR-06",
+      "Subsystem": "5 \u00b5m Aerostatic Air Bearings & Purge HEPA",
+      "Material_Spec": "Porous Carbon-Graphite + Borosilicate HEPA Element",
+      "Service_Interval_Poly_Plastic_hr": 25000,
+      "Service_Interval_Tire_Rubber_hr": 25000,
+      "Service_Interval_Mineral_Rock_hr": 25000,
+      "Replacements_in_25000hr_Avg": 0,
+      "Field_Swap_Time_min": 4,
+      "ECU_Wear_Trigger": "Bearings rated >40,000 hr; purge HEPA filter swapped every 5,000 hr (2-min cartridge)"
+    }
+  ],
+  "field_troubleshooting_matrix": [
+    {
+      "Fault_Code": "ERR-P01",
+      "Symptom": "High Auger Current (>1.50 A) / Die Jam",
+      "Root_Cause": "Feedstock moisture >15 wt% (steam flash-locking) or tramp metal/oversized gravel >3 mm",
+      "Automated_ECU_Response": "Executes 3x 1.5-sec reverse-torque pulses (2.0 A peak) and boosts die jacket temp to 145\u00b0C",
+      "Operator_Field_Action": "Verify hopper coarse screen (3 mm mesh) is seated; pre-dry wet waste in exhaust tray for 15 min"
+    },
+    {
+      "Fault_Code": "ERR-P02",
+      "Symptom": "Crumbly / Unbound Pellets (<0.95 g/cm\u00b3)",
+      "Root_Cause": "Insufficient thermoplastic/lignin binder (<10 wt%) in pure mineral rock or dry ash feed",
+      "Automated_ECU_Response": "Increases die heater duty cycle +15\u00b0C and switches core to Mode B direct powder injection",
+      "Operator_Field_Action": "Blend 12\u201315 wt% shredded waste plastic (PE/PP) or paraffin wax into mineral hopper"
+    },
+    {
+      "Fault_Code": "ERR-P03",
+      "Symptom": "Heavy Smoke / Tar Fouling in Retort",
+      "Root_Cause": "High-plastic feedstock (>45% polyolefins) gasifying faster than plasma radical cracking rate",
+      "Automated_ECU_Response": "Opens Coanda vortex bypass +18% to increase O3/OH\u2022 radical flow and raises ZVS duty to 100%",
+      "Operator_Field_Action": "Dilute plastic feed with 30% biomass/paper waste or mineral fines; clean ESP ash plate"
+    },
+    {
+      "Fault_Code": "ERR-P04",
+      "Symptom": "Elevated Exhaust SO2 / HCl Sensor Reading",
+      "Root_Cause": "High-sulfur tire crumb, pyritic shale, or chlorinated PVC contamination in waste stream",
+      "Automated_ECU_Response": "Increases CaO/dolomite sorbent micro-feeder rate by +25% and caps retort temp at 590\u00b0C",
+      "Operator_Field_Action": "Refill CaO sorbent cartridge; remove bulk PVC piping from incoming waste sort"
+    },
+    {
+      "Fault_Code": "ERR-P05",
+      "Symptom": "Low Reservoir Temp (<82\u00b0C) / Cavitation Drop",
+      "Root_Cause": "Extreme cold ambient (<-20\u00b0C) or wet feedstock consuming excess waste heat",
+      "Automated_ECU_Response": "Throttles exhaust split valve to route 85% high-temp exhaust to reservoir heat exchanger",
+      "Operator_Field_Action": "Confirm argon aerogel jacket latches are sealed; allow 4-minute warm-up cycle before full load"
+    }
+  ],
+  "mathematical_audit_M36_M39": [
+    {
+      "ID": "M-36",
+      "Parameter": "Feedstock Moisture Drying Thermal Load (12% -> 4% wt%)",
+      "Formula": "Q_dry = m_dot_water_evap * (c_p_w*(373.15-298.15) + h_fg_100C)",
+      "Substitution": "0.00744 g/s * (4.184*75 + 2257) = 0.00744 * 2570.8",
+      "Result": "19.13 W",
+      "Verification_Note": "Supplied 100% by low-grade 115\u00b0C exhaust tail-gas downstream of 90\u00b0C reservoir (0 W electrical penalty)"
+    },
+    {
+      "ID": "M-37",
+      "Parameter": "Pyrolysis Retort Heat Transfer & Residence Time",
+      "Formula": "tau_res = (V_retort * eps_void * rho_bulk) / m_dot_pellet; Q_ret = U * A_fin * dT_lm",
+      "Substitution": "(0.000798 m\u00b3 * 0.42 * 1150 kg/m\u00b3) / (0.0000775 kg/s) = 4,973 s (82.9 min); Q_ret = 42 * 0.115 * 62",
+      "Result": "82.9 min residence | 299.5 W heat transfer",
+      "Verification_Note": "82.9 min slow pyrolysis ensures complete volatile release without thermal shock to mineral/char matrix"
+    },
+    {
+      "ID": "M-38",
+      "Parameter": "Mode B Zirconia Micro-Mill Specific Comminution Energy",
+      "Formula": "E_mill = P_mill / m_dot_pellet",
+      "Substitution": "8.0 W / 0.279 kg/h",
+      "Result": "28.67 Wh/kg (0.44% of fuel HHV)",
+      "Verification_Note": "Bond Work Index reduced by 64% because pellets are pre-embrittled at 120\u00b0C before entering Y-TZP burrs"
+    },
+    {
+      "ID": "M-39",
+      "Parameter": "25,000-Hr Consumable Mass & Cost Amortization",
+      "Formula": "C_maint = (N_die*C_die + N_aug*C_aug + N_burr*C_burr + N_hepa*C_hepa) / 25000 h",
+      "Substitution": "(2*$48 + 2*$65 + 1*$55 + 5*$14) / 25000 h = $351 / 25000 h",
+      "Result": "$0.0140 / hr ($0.0289 / kWh)",
+      "Verification_Note": "Under 3 cents per kWh total mechanical wear cost across 25,000-hour operational lifecycle"
+    }
+  ],
+  "cad_modules": {
+    "file": "cool-power-core-mk3-7-retort-mill.scad",
+    "pyrolysis_retort": {
+      "bore_mm": 68.0,
+      "height_mm": 220.0,
+      "volume_L": 0.798,
+      "fin_area_m2": 0.115,
+      "aerogel_mm": 15.0
+    },
+    "zirconia_micromill": {
+      "power_W": 8.0,
+      "cone_top_mm": 38.0,
+      "cone_bot_mm": 18.0,
+      "output_D90_um": 25.0
+    }
+  }
+}

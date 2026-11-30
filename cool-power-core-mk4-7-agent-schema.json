@@ -1,0 +1,52 @@
+{
+  "system": "Cool Power Core (CPC-Mk4.7)",
+  "revision_lineage": "Mk0 -> Mk4.7 (21 Engineering Revisions, 84 Verified Equations)",
+  "governance_mandate": {
+    "remediation_only": true,
+    "virgin_biomass_lockout": "ERR-P05 (<10 ms optical LIBS spectroscopy shutdown)",
+    "zero_host_backpressure_kPa": -0.21
+  },
+  "manufacturing_work_instructions": {
+    "stages": [
+      "WI-01",
+      "WI-02",
+      "WI-03",
+      "WI-04",
+      "WI-05",
+      "WI-06"
+    ],
+    "prototype_touch_hours_per_pod": 4.25,
+    "prototype_labor_cost_usd": 289.0,
+    "prototype_total_cogs_usd": 1526.5,
+    "volume_500_touch_hours_per_pod": 1.351,
+    "volume_500_labor_cost_usd": 91.86
+  },
+  "grant_proposal_208_pods_3yr": {
+    "total_pods": 208,
+    "energy_mwh_3yr": 1271.09,
+    "distilled_water_liters_3yr": 555609.6,
+    "waste_remediated_tonnes_3yr": 891.07,
+    "co2e_abated_tonnes_3yr": 3950.42
+  },
+  "math_audit_M81_M84": {
+    "M-81": {
+      "proto_cogs_usd": 1526.5,
+      "hours_at_500_units": 1.351
+    },
+    "M-82": {
+      "grant_3yr_mwh": 1271.09,
+      "grant_3yr_co2e_t": 3950.42
+    },
+    "M-83": {
+      "exergy_in_W": 1822.08,
+      "exergy_out_W": 556.65,
+      "exergy_efficiency_pct": 30.55
+    },
+    "M-84": {
+      "global_10yr_gwh": 1794.5,
+      "global_10yr_water_billion_L": 1.5253,
+      "global_10yr_waste_million_t": 2.52,
+      "global_10yr_co2e_million_t": 6.3308
+    }
+  }
+}

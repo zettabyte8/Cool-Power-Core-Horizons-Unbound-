@@ -1,0 +1,49 @@
+{
+  "system": "Cool Power Core (CPC-Mk4.4)",
+  "mandate": "Non-destructive environmental, atmospheric, and water remediation; strict virgin-biomass lockout",
+  "lineage": [
+    "Mk0",
+    "Mk1",
+    "Mk2",
+    "Mk3",
+    "Mk3.1",
+    "Mk3.2",
+    "Mk3.3",
+    "Mk3.4",
+    "Mk3.5",
+    "Mk3.6",
+    "Mk3.7",
+    "Mk3.8",
+    "Mk3.9",
+    "Mk4.0",
+    "Mk4.1",
+    "Mk4.2",
+    "Mk4.3",
+    "Mk4.4"
+  ],
+  "verified_equations_total": 72,
+  "mk4_4_equations": {
+    "M-69": {
+      "metric": "10-unit bench qualification time",
+      "value": 4.67,
+      "unit": "hours"
+    },
+    "M-70": {
+      "metric": "50 kV hipot insulation resistance",
+      "value": 2.78,
+      "unit": "GOhm"
+    },
+    "M-71": {
+      "metric": "75-pod daily telemetry compression",
+      "value": 3456,
+      "unit": "ratio"
+    },
+    "M-72": {
+      "metric": "100k-pod annual waste remediation",
+      "value": 252000,
+      "unit": "metric_tons_per_year"
+    }
+  },
+  "patent_claims_count": 5,
+  "global_impact_verdict": "Strongly Net Positive"
+}

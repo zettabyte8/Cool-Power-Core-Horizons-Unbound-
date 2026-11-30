@@ -1,0 +1,24 @@
+{
+  "system": "Cool Power Core (CPC-Mk4.5)",
+  "document_type": "PCT_USPTO_Patent_Specification_And_Fleet_Portal_Master",
+  "governance_invariants": {
+    "virgin_biomass_prohibited": true,
+    "optical_lockout_code": "ERR-P05",
+    "optical_trip_latency_ms": 8.2,
+    "host_exhaust_backpressure_kpa": -0.2,
+    "hv_slotted_creepage_mm": 104.0
+  },
+  "patent_claims_summary": {
+    "claim_1": "Zero-backpressure Coanda exhaust-coupled plasma-cavitation core with waste-heat pelletizer and purged 5 um air-bearing free-piston alternator",
+    "claim_2": "100 Hz optical LIBS virgin-biomass lockout method (<10 ms) and sub-600C mineral tailings devolatilization with dry CaO acid-gas capture",
+    "claim_3": "104.0 mm 4-slot PCB high-voltage creepage geometry with 5.5 mm PDMS potting and 5-8% HEPA bleed air-bearing purge shield"
+  },
+  "math_audit_M73_M76": {
+    "M-73_global_100k_power_kw": 49300.0,
+    "M-74_global_100k_water_l_yr": 152534000,
+    "M-75_global_100k_waste_t_yr": 251969,
+    "M-76_ip_licensing_royalty_usd": 14250000
+  },
+  "session_revisions_count": 19,
+  "total_verified_equations": 76
+}

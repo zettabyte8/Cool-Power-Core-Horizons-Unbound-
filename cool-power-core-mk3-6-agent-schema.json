@@ -1,0 +1,78 @@
+{
+  "system_id": "CPC-Mk3.6",
+  "title": "Cool Power Core - Master Pellet Architecture, Manufacturing & Deployment Suite",
+  "mandate": "Environmental remediation of anthropogenic waste and mineral tailings; zero virgin ecosystem harvesting.",
+  "upgrade_lineage": [
+    "Mk0",
+    "Mk1",
+    "Mk2",
+    "Mk3.0",
+    "Mk3.1",
+    "Mk3.2",
+    "Mk3.3",
+    "Mk3.4",
+    "Mk3.5",
+    "Mk3.6"
+  ],
+  "pellet_standard": {
+    "diameter_mm": 6.0,
+    "length_mm": 12.0,
+    "volume_cm3": 0.3393,
+    "density_g_cm3": 1.15,
+    "unit_mass_g": 0.3902,
+    "pelletizer_electrical_draw_W": 15.0,
+    "exhaust_jacket_thermal_recycle_W": 21.63,
+    "specific_compaction_energy_Wh_kg": 55.65,
+    "formulations": [
+      {
+        "id": "CPC-P01",
+        "name": "Waste Poly-Wood",
+        "hhv_MJ_kg": 24.8,
+        "feed_g_hr": 254.3,
+        "shear_Hz": 0.181,
+        "net_W": 485
+      },
+      {
+        "id": "CPC-P02",
+        "name": "Tire-Lignin Blend",
+        "hhv_MJ_kg": 25.5,
+        "feed_g_hr": 247.3,
+        "shear_Hz": 0.176,
+        "net_W": 485
+      },
+      {
+        "id": "CPC-P03",
+        "name": "Mineral Rock Pellet",
+        "hhv_MJ_kg": 8.5,
+        "feed_g_hr": 742.0,
+        "shear_Hz": 0.528,
+        "net_W": 475
+      },
+      {
+        "id": "CPC-P04",
+        "name": "Space ISRU Block",
+        "hhv_MJ_kg": 22.6,
+        "feed_g_hr": 303.8,
+        "shear_Hz": 0.216,
+        "net_W": 445
+      }
+    ]
+  },
+  "verified_equations_M32_to_M35": {
+    "M-32_unit_mass_g": 0.3902,
+    "M-33a_std_shear_Hz": 0.1919,
+    "M-33b_rock_shear_Hz": 0.5283,
+    "M-34_compaction_Wh_kg": 55.65,
+    "M-35_jacket_heat_W": 21.63
+  },
+  "fat_qa_gates": [
+    "FAT-01_50kV_Hipot",
+    "FAT-02_5um_AirBearing",
+    "FAT-03_15W_Pelletizer",
+    "FAT-04_25um_MicroMill",
+    "FAT-05_Coanda_Suction",
+    "FAT-06_90C_Cavitation",
+    "FAT-07_FTIR_TCLP",
+    "FAT-08_485W_BurnIn"
+  ]
+}
