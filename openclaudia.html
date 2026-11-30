@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenClaudia — Web Interface</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #181b23;
+    --border: #2a2f3d;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #f97316;
+    --accent-hover: #ea580c;
+  }
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); display: flex; flex-direction: column; height: 100vh; }
+  header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 12px 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+  .brand { font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; gap: 8px; }
+  .brand span { color: var(--accent); }
+  .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  select, input[type="password"], input[type="text"] {
+    background: var(--bg); border: 1px solid var(--border); color: var(--text);
+    padding: 8px 12px; border-radius: 6px; font-size: 0.9rem; outline: none;
+  }
+  select:focus, input:focus { border-color: var(--accent); }
+  main { display: flex; flex: 1; overflow: hidden; }
+  aside { width: 260px; background: var(--surface); border-right: 1px solid var(--border); padding: 16px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; }
+  aside h3 { margin: 0 0 8px 0; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+  .skill-btn {
+    background: transparent; border: 1px solid transparent; color: var(--text); text-align: left;
+    padding: 10px 12px; border-radius: 8px; cursor: pointer; font-size: 0.9rem; transition: 0.15s;
+  }
+  .skill-btn:hover { background: rgba(255,255,255,0.05); }
+  .skill-btn.active { background: rgba(249, 115, 22, 0.15); border-color: var(--accent); color: #fff; font-weight: 600; }
+  .skill-desc { display: block; font-size: 0.75rem; color: var(--muted); font-weight: 400; margin-top: 3px; }
+  .workspace { flex: 1; display: flex; flex-direction: column; padding: 20px; gap: 16px; overflow-y: auto; }
+  .output-box {
+    flex: 1; background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 20px; overflow-y: auto; white-space: pre-wrap; line-height: 1.6; font-size: 0.95rem;
+  }
+  .input-area { display: flex; gap: 10px; }
+  textarea {
+    flex: 1; background: var(--surface); border: 1px solid var(--border); color: var(--text);
+    border-radius: 8px; padding: 12px; font-size: 0.95rem; resize: none; height: 70px; outline: none;
+  }
+  textarea:focus { border-color: var(--accent); }
+  button.run-btn {
+    background: var(--accent); color: #fff; border: none; border-radius: 8px; padding: 0 24px;
+    font-weight: 600; font-size: 0.95rem; cursor: pointer; transition: 0.15s;
+  }
+  button.run-btn:hover { background: var(--accent-hover); }
+  button.run-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  @media (max-width: 768px) { main { flex-direction: column; } aside { width: 100%; height: 150px; border-right: none; border-bottom: 1px solid var(--border); } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">⚡ <span>OpenClaudia</span> Web Studio</div>
+  <div class="controls">
+    <select id="provider">
+      <option value="gemini">Google Gemini (Free Tier)</option>
+      <option value="openrouter">OpenRouter (Free Models)</option>
+      <option value="openai">OpenAI (GPT-4o-mini)</option>
+    </select>
+    <input type="password" id="apiKey" placeholder="Paste Free API Key here..." />
+  </div>
+</header>
+
+<main>
+  <aside id="skillList">
+    <h3>Marketing Skills</h3>
+  </aside>
+
+  <section class="workspace">
+    <div class="output-box" id="output">👋 Welcome to OpenClaudia Web!
+
+1. Select a free provider at the top right (Google Gemini or OpenRouter have free tiers).
+2. Paste your API key (stored locally in your browser only).
+3. Pick an OpenClaudia skill on the left, enter your product/topic below, and click Run Skill.</div>
+
+    <div class="input-area">
+      <textarea id="userInput" placeholder="Describe your product, website URL, target audience, or topic..."></textarea>
+      <button class="run-btn" id="runBtn" onclick="runSkill()">Run Skill</button>
+    </div>
+  </section>
+</main>
+
+<script>
+const SKILLS = [
+  {
+    id: "seo-audit",
+    name: "🔍 SEO Content Audit",
+    desc: "Keyword gaps, headings & meta tags",
+    prompt: "You are an expert SEO strategist running the OpenClaudia SEO Audit skill. Analyze the user's topic or draft and provide: 1) Primary & secondary target keywords, 2) Optimized Title Tag & Meta Description, 3) Recommended H1-H3 outline, and 4) Actionable on-page SEO improvements."
+  },
+  {
+    id: "blog-writer",
+    name: "✍️ Viral Blog Post",
+    desc: "High-retention structured article",
+    prompt: "You are a senior content marketer running the OpenClaudia Blog Writer skill. Write a well-structured, engaging, skimmable blog post with a strong hook, clear subheadings, bullet points, practical examples, and a compelling call-to-action at the end."
+  },
+  {
+    id: "social-calendar",
+    name: "📅 7-Day Social Calendar",
+    desc: "Posts for X, LinkedIn & Instagram",
+    prompt: "You are a social media growth lead running the OpenClaudia Social Calendar skill. Create a 7-day multi-platform content plan based on the user's input. Include hooks, post copy, visual ideas, and hashtags tailored for LinkedIn, X (Twitter), and Instagram."
+  },
+  {
+    id: "ad-copy",
+    name: "🎯 High-Converting Ads",
+    desc: "A/B test variations & hooks",
+    prompt: "You are a direct-response copywriter running the OpenClaudia Ad Copy skill. Generate 3 distinct ad variations (Pain-Agitate-Solve, Benefit-Driven, and Social Proof/Curiosity) with headlines, primary text, and CTA button recommendations."
+  },
+  {
+    id: "landing-page",
+    name: "🚀 Landing Page Copy",
+    desc: "Hero section, value props & FAQ",
+    prompt: "You are a conversion rate optimization (CRO) expert running the OpenClaudia Landing Page skill. Write complete landing page copy including: Hero Headline + Subheadline, 3 Core Value Propositions, Social Proof block, Objection-Handling FAQ, and Final CTA."
+  }
+];
+
+let activeSkill = SKILLS[0];
+const skillListEl = document.getElementById("skillList");
+const outputEl = document.getElementById("output");
+const apiKeyEl = document.getElementById("apiKey");
+
+// Load saved key if available
+apiKeyEl.value = localStorage.getItem("oc_api_key") || "";
+apiKeyEl.addEventListener("change", () => localStorage.setItem("oc_api_key", apiKeyEl.value.trim()));
+
+// Render sidebar skills
+SKILLS.forEach((skill, idx) => {
+  const btn = document.createElement("button");
+  btn.className = "skill-btn" + (idx === 0 ? " active" : "");
+  btn.innerHTML = `${skill.name}<span class="skill-desc">${skill.desc}</span>`;
+  btn.onclick = () => {
+    document.querySelectorAll(".skill-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeSkill = skill;
+  };
+  skillListEl.appendChild(btn);
+});
+
+async function runSkill() {
+  const apiKey = apiKeyEl.value.trim();
+  const provider = document.getElementById("provider").value;
+  const userText = document.getElementById("userInput").value.trim();
+  const runBtn = document.getElementById("runBtn");
+
+  if (!apiKey) {
+    outputEl.textContent = "⚠️ Please paste an API key in the top-right box first (Google AI Studio and OpenRouter both offer free keys).";
+    return;
+  }
+  if (!userText) {
+    outputEl.textContent = "⚠️ Please enter a topic, product description, or prompt in the box below.";
+    return;
+  }
+
+  runBtn.disabled = true;
+  outputEl.textContent = `⏳ Running "${activeSkill.name}"...`;
+
+  try {
+    let resultText = "";
+
+    if (provider === "gemini") {
+      const res = await fetch(`https://googleapis.com{apiKey}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          system_instruction: { parts: [{ text: activeSkill.prompt }] },
+          contents: [{ parts: [{ text: userText }] }]
+        })
+      });
+      const data = await res.json();
+      if (data.error) throw new Error(data.error.message);
+      resultText = data.candidates?.[0]?.content?.parts?.[0]?.text || "No response returned.";
+    } else {
+      const url = provider === "openrouter"
+        ? "https://openrouter.ai"
+        : "https://openai.com";
+      const model = provider === "openrouter" ? "openrouter/free" : "gpt-4o-mini";
+
+      const res = await fetch(url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${apiKey}`
+        },
+        body: JSON.stringify({
+          model,
+          messages: [
+            { role: "system", content: activeSkill.prompt },
+            { role: "user", content: userText }
+          ]
+        })
+      });
+      const data = await res.json();
+      if (data.error) throw new Error(data.error.message);
+      resultText = data.choices?.[0]?.message?.content || "No response returned.";
+    }
+
+    outputEl.textContent = resultText;
+  } catch (err) {
+    outputEl.textContent = `❌ Error: ${err.message}`;
+  } finally {
+    runBtn.disabled = false;
+  }
+}
+</script>
+</body>
+</html>
