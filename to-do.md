@@ -114,10 +114,15 @@ People for cool power core company to hire for r&d:
 --
 
 Plasma channel guy - ion thusters
+https://www.facebook.com/PlasmaChannel
 
-David holstrom - resonate 369 channel - various technology
+David holstrom - resonate 369 Infinty unleashed channel - various technologies
+https://www.facebook.com/david.holmstrom.921
+
+https://m.facebook.com/groups/955152109647936/
 
 Mike the inventor - hydrogen cannon and mushroom trailers
+https://www.facebook.com/profile.php?id=100070981004560
 
 --
 
