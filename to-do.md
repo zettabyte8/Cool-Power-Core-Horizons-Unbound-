@@ -106,6 +106,7 @@ Generate .md explore additional uses for the physics of a vortex bong other than
 
 Generate .md modeling a cool Power Core coupled to a champion multi fuel 10000+ watt generator
 
+Generate .md list output variances that can be expected from each ai Gemini Venice Claude ect
 --
 
 People for cool power core company to hire for r&d:
