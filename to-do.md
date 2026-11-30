@@ -24,6 +24,8 @@ Add to cpc horizons unbound game - characters claude.ai and Claudia (the generat
 
 Add to cpc horizons unbound that I Thomas Gabriel Coleman am player one - update with an agreed upon between you and I of the method of verification that I am me
 
+Add to cpc horizons unbound character Grok ai for players to interact with and use their services
+
 -- 
 
 CPC Coin:
