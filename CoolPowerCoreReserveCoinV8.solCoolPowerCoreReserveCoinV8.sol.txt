@@ -1,0 +1,524 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
+
+/**
+ * @title  CoolPowerCoreReserveCoinV8 (CPC)
+ * @notice V7 plus asset delisting, a redemption skew fee, symmetric previews and
+ *         CPC recovery. Still uncompiled and unaudited.
+ *
+ * WHAT V8 ADDS OVER V7
+ *  - queueDelist / applyDelist: the escape from the V7 dead-oracle trap. V7 could
+ *    never remove an asset, so one stale oracle bricked deposits and single-asset
+ *    redemption permanently. Delist requires the asset to be dust (< $1 of vested
+ *    value) so NAV stays exact, then sweeps the tokens.
+ *  - Skew fee on redeem: V7 paid every single-asset exit at the basket average
+ *    while capping it at that asset's own balance. In an imbalanced basket the
+ *    first movers were subsidised by the last. The fee scales with how far over
+ *    pro-rata the exit is, capped at MAX_SKEW_FEE_BPS, and stays in the pool.
+ *  - previewRedeem now routes through the same _quote as redeem, so the preview
+ *    cannot disagree with the fill.
+ *  - sweepCPC: CPC sent to the contract was unrecoverable in V7.
+ *  - applyAsset can re-list a delisted asset.
+ *
+ * STILL ABSENT: EIP-2612 permit. Deliberate, not overlooked.
+ * STATUS: UNCOMPILED AND UNAUDITED. Testnet only.
+ */
+
+interface IERC20Metadata {
+    function decimals() external view returns (uint8);
+    function balanceOf(address account) external view returns (uint256);
+}
+
+interface IPriceOracle {
+    function getPrice(address asset) external view returns (uint256 priceUSD18, uint256 updatedAt);
+}
+
+library SafeTransfer {
+    function safeTransfer(address token, address to, uint256 amount) internal {
+        require(token.code.length > 0, "CPC: token not a contract");
+        (bool ok, bytes memory ret) = token.call(abi.encodeWithSelector(0xa9059cbb, to, amount));
+        require(ok && (ret.length == 0 || abi.decode(ret, (bool))), "CPC: transfer failed");
+    }
+
+    function safeTransferFrom(address token, address from, address to, uint256 amount) internal {
+        require(token.code.length > 0, "CPC: token not a contract");
+        (bool ok, bytes memory ret) = token.call(abi.encodeWithSelector(0x23b872dd, from, to, amount));
+        require(ok && (ret.length == 0 || abi.decode(ret, (bool))), "CPC: transferFrom failed");
+    }
+}
+
+contract CoolPowerCoreReserveCoinV8 {
+    // ------------------------------------------------------------------ ERC-20
+    string public constant name = "Cool Power Core Reserve Coin";
+    string public constant symbol = "CPC";
+    uint8 public constant decimals = 18;
+
+    uint256 public totalSupply;
+    mapping(address => uint256) public balanceOf;
+    mapping(address => mapping(address => uint256)) public allowance;
+
+    event Transfer(address indexed from, address indexed to, uint256 value);
+    event Approval(address indexed owner, address indexed spender, uint256 value);
+
+    // ------------------------------------------------------------------ constants
+    uint256 public constant MIN_LIQUIDITY = 1_000;
+    address internal constant DEAD = address(0xdead);
+    uint256 public constant STREAM_DURATION = 7 days;
+    uint256 public constant TIMELOCK = 2 days;
+    uint256 public constant MAX_ASSETS = 16;
+    uint256 public constant MAX_REDEEM_FEE_BPS = 100;
+    uint256 public constant MAX_SKEW_FEE_BPS = 100;   // V8
+    uint256 public constant DUST_USD18 = 1e18;        // V8: $1
+
+    // ------------------------------------------------------------------ state
+    address public owner;
+    address public pendingOwner;
+    bool public paused;
+    uint256 public redeemFeeBps = 10;
+
+    struct Asset {
+        bool listed;
+        bool depositsEnabled;
+        bool redeemEnabled;
+        uint8 decimals;
+        uint32 maxStaleness;
+        IPriceOracle oracle;
+        uint256 minPriceUSD18;
+        uint256 maxPriceUSD18;
+        uint256 depositCap;
+    }
+
+    struct Pending {
+        address oracle;
+        uint32 maxStaleness;
+        uint256 minPriceUSD18;
+        uint256 maxPriceUSD18;
+        uint64 eta;
+    }
+
+    struct Stream {
+        uint128 amount;
+        uint64 start;
+        uint64 end;
+    }
+
+    mapping(address => Asset) public assets;
+    address[] public assetList;
+    mapping(address => uint256) public assetIndex;     // V8
+    mapping(address => uint256) public accounted;
+    mapping(address => Stream) public streams;
+    mapping(address => Pending) public pending;
+    mapping(address => uint64) public delistEta;       // V8
+
+    uint256 private _locked = 1;
+
+    // ------------------------------------------------------------------ events
+    event Deposit(address indexed user, address indexed asset, uint256 amountReceived, uint256 shares);
+    event Redeem(address indexed user, address indexed asset, uint256 cpcBurned, uint256 amountOut);
+    event RedeemInKind(address indexed user, uint256 cpcBurned, uint256 skipMask);
+    event YieldInjected(address indexed asset, uint256 amount, uint256 vestingSeconds);
+    event AssetQueued(address indexed asset, address oracle, uint256 eta);
+    event AssetApplied(address indexed asset, address oracle);
+    event AssetQueueCancelled(address indexed asset);
+    event DelistQueued(address indexed asset, uint256 eta);          // V8
+    event DelistApplied(address indexed asset, uint256 forcedPrice); // V8
+    event DelistCancelled(address indexed asset);                    // V8
+    event AssetLimitsSet(address indexed asset, uint256 depositCap, bool depositsEnabled, bool redeemEnabled);
+    event PausedSet(bool paused);
+    event RedeemFeeSet(uint256 bps);
+    event ExcessSwept(address indexed token, address indexed to, uint256 amount);
+    event CpcSwept(address indexed to, uint256 amount);              // V8
+    event OwnershipTransferStarted(address indexed previousOwner, address indexed newOwner);
+    event OwnershipTransferred(address indexed previousOwner, address indexed newOwner);
+
+    // ------------------------------------------------------------------ modifiers
+    modifier onlyOwner() {
+        require(msg.sender == owner, "CPC: not owner");
+        _;
+    }
+
+    modifier nonReentrant() {
+        require(_locked == 1, "CPC: reentrancy");
+        _locked = 2;
+        _;
+        _locked = 1;
+    }
+
+    constructor(address initialOwner) {
+        require(initialOwner != address(0), "CPC: zero owner");
+        owner = initialOwner;
+        emit OwnershipTransferred(address(0), initialOwner);
+    }
+
+    // ================================================================== ERC-20
+
+    function approve(address spender, uint256 value) external returns (bool) {
+        allowance[msg.sender][spender] = value;
+        emit Approval(msg.sender, spender, value);
+        return true;
+    }
+
+    function transfer(address to, uint256 value) external returns (bool) {
+        _transfer(msg.sender, to, value);
+        return true;
+    }
+
+    function transferFrom(address from, address to, uint256 value) external returns (bool) {
+        uint256 allowed = allowance[from][msg.sender];
+        if (allowed != type(uint256).max) {
+            require(allowed >= value, "CPC: allowance");
+            allowance[from][msg.sender] = allowed - value;
+        }
+        _transfer(from, to, value);
+        return true;
+    }
+
+    function _transfer(address from, address to, uint256 value) internal {
+        require(to != address(0), "CPC: zero address");
+        require(balanceOf[from] >= value, "CPC: balance");
+        balanceOf[from] -= value;
+        balanceOf[to] += value;
+        emit Transfer(from, to, value);
+    }
+
+    function _mint(address to, uint256 value) internal {
+        totalSupply += value;
+        balanceOf[to] += value;
+        emit Transfer(address(0), to, value);
+    }
+
+    function _burn(address from, uint256 value) internal {
+        balanceOf[from] -= value;
+        totalSupply -= value;
+        emit Transfer(from, address(0), value);
+    }
+
+    // ================================================================== pricing
+
+    function unvestedOf(address asset) public view returns (uint256) {
+        Stream memory s = streams[asset];
+        if (block.timestamp >= s.end) return 0;
+        return (uint256(s.amount) * (s.end - block.timestamp)) / (s.end - s.start);
+    }
+
+    function availableOf(address asset) public view returns (uint256) {
+        uint256 acc = accounted[asset];
+        uint256 unvested = unvestedOf(asset);
+        return acc > unvested ? acc - unvested : 0;
+    }
+
+    function _price(address asset) internal view returns (uint256 price) {
+        Asset storage a = assets[asset];
+        uint256 updatedAt;
+        (price, updatedAt) = a.oracle.getPrice(asset);
+        require(price >= a.minPriceUSD18 && price <= a.maxPriceUSD18, "CPC: price out of bounds");
+        require(updatedAt <= block.timestamp && block.timestamp - updatedAt <= a.maxStaleness, "CPC: stale price");
+    }
+
+    function _valueUSD18(address asset, uint256 amount, uint256 price) internal view returns (uint256) {
+        return (amount * price) / (uint256(10) ** assets[asset].decimals);
+    }
+
+    function totalValueUSD18() public view returns (uint256 total) {
+        uint256 n = assetList.length;
+        for (uint256 i = 0; i < n; ++i) {
+            address a = assetList[i];
+            uint256 avail = availableOf(a);
+            if (avail == 0) continue;
+            total += _valueUSD18(a, avail, _price(a));
+        }
+    }
+
+    function navUSD18() public view returns (uint256) {
+        if (totalSupply == 0) return 1e18;
+        return (totalValueUSD18() * 1e18) / totalSupply;
+    }
+
+    function previewDeposit(address asset, uint256 amountIn) external view returns (uint256 shares) {
+        uint256 nav = navUSD18();
+        require(nav > 0, "CPC: NAV is zero");
+        shares = (_valueUSD18(asset, amountIn, _price(asset)) * 1e18) / nav;
+        if (totalSupply == 0 && shares > MIN_LIQUIDITY) shares -= MIN_LIQUIDITY;
+    }
+
+    /// @dev V8: single source of truth for a single-asset exit. redeem and
+    ///      previewRedeem both route through this, so they cannot disagree.
+    function _quote(address assetOut, uint256 cpcAmount) internal view returns (uint256 amountOut) {
+        uint256 supply = totalSupply;
+        uint256 valueUSD = (cpcAmount * navUSD18()) / 1e18;
+        valueUSD -= (valueUSD * redeemFeeBps) / 10_000;
+        amountOut = (valueUSD * (uint256(10) ** assets[assetOut].decimals)) / _price(assetOut);
+
+        // V8: skew fee. Pro-rata share of this asset for this many CPC.
+        if (supply > 0) {
+            uint256 proRata = (availableOf(assetOut) * cpcAmount) / supply;
+            if (proRata > 0 && amountOut > proRata) {
+                uint256 skewBps = ((amountOut - proRata) * MAX_SKEW_FEE_BPS) / proRata;
+                if (skewBps > MAX_SKEW_FEE_BPS) skewBps = MAX_SKEW_FEE_BPS;
+                amountOut -= (amountOut * skewBps) / 10_000;
+            }
+        }
+    }
+
+    function previewRedeem(address assetOut, uint256 cpcAmount) external view returns (uint256) {
+        return _quote(assetOut, cpcAmount);   // V8
+    }
+
+    // ================================================================== deposit / redeem
+
+    function deposit(address asset, uint256 amountIn, uint256 minCpcOut)
+        external
+        nonReentrant
+        returns (uint256 shares)
+    {
+        require(!paused, "CPC: paused");
+        Asset storage a = assets[asset];
+        require(a.listed && a.depositsEnabled, "CPC: deposits disabled");
+        require(amountIn > 0, "CPC: zero amount");
+
+        uint256 nav = navUSD18();
+        require(nav > 0, "CPC: NAV is zero");
+        uint256 price = _price(asset);
+
+        uint256 received = _pull(asset, amountIn);
+        require(received > 0, "CPC: nothing received");
+        require(accounted[asset] + received <= a.depositCap, "CPC: deposit cap");
+        accounted[asset] += received;
+
+        shares = (_valueUSD18(asset, received, price) * 1e18) / nav;
+        if (totalSupply == 0) {
+            require(shares > MIN_LIQUIDITY, "CPC: first deposit too small");
+            _mint(DEAD, MIN_LIQUIDITY);
+            shares -= MIN_LIQUIDITY;
+        }
+        require(shares > 0 && shares >= minCpcOut, "CPC: slippage");
+        _mint(msg.sender, shares);
+        emit Deposit(msg.sender, asset, received, shares);
+    }
+
+    function redeem(address assetOut, uint256 cpcAmount, uint256 minAmountOut)
+        external
+        nonReentrant
+        returns (uint256 amountOut)
+    {
+        require(!paused, "CPC: paused");
+        Asset storage a = assets[assetOut];
+        require(a.listed && a.redeemEnabled, "CPC: redemptions disabled");
+        require(cpcAmount > 0 && balanceOf[msg.sender] >= cpcAmount, "CPC: bad amount");
+
+        amountOut = _quote(assetOut, cpcAmount);   // V8
+        require(amountOut > 0 && amountOut >= minAmountOut, "CPC: slippage");
+        require(amountOut <= availableOf(assetOut), "CPC: asset liquidity low, use redeemInKind");
+
+        _burn(msg.sender, cpcAmount);
+        accounted[assetOut] -= amountOut;
+        SafeTransfer.safeTransfer(assetOut, msg.sender, amountOut);
+        emit Redeem(msg.sender, assetOut, cpcAmount, amountOut);
+    }
+
+    function redeemInKind(uint256 cpcAmount, uint256 skipMask) external nonReentrant {
+        require(cpcAmount > 0 && balanceOf[msg.sender] >= cpcAmount, "CPC: bad amount");
+        uint256 supply = totalSupply;
+        uint256 n = assetList.length;
+        uint256[] memory outs = new uint256[](n);
+
+        for (uint256 i = 0; i < n; ++i) {
+            if ((skipMask >> i) & 1 == 1) continue;
+            address a = assetList[i];
+            uint256 out = (availableOf(a) * cpcAmount) / supply;
+            outs[i] = out;
+            if (out > 0) accounted[a] -= out;
+        }
+
+        _burn(msg.sender, cpcAmount);
+
+        for (uint256 i = 0; i < n; ++i) {
+            if (outs[i] > 0) SafeTransfer.safeTransfer(assetList[i], msg.sender, outs[i]);
+        }
+        emit RedeemInKind(msg.sender, cpcAmount, skipMask);
+    }
+
+    function _pull(address asset, uint256 amount) internal returns (uint256 received) {
+        uint256 balBefore = IERC20Metadata(asset).balanceOf(address(this));
+        SafeTransfer.safeTransferFrom(asset, msg.sender, address(this), amount);
+        received = IERC20Metadata(asset).balanceOf(address(this)) - balBefore;
+    }
+
+    // ================================================================== owner: yield
+
+    function injectYield(address asset, uint256 amount) external onlyOwner nonReentrant {
+        require(assets[asset].listed, "CPC: not listed");
+        require(amount > 0, "CPC: zero amount");
+        uint256 received = _pull(asset, amount);
+        require(received > 0, "CPC: nothing received");
+
+        uint256 total = unvestedOf(asset) + received;
+        require(total <= type(uint128).max, "CPC: too large");
+        accounted[asset] += received;
+        streams[asset] = Stream(uint128(total), uint64(block.timestamp), uint64(block.timestamp + STREAM_DURATION));
+        emit YieldInjected(asset, received, STREAM_DURATION);
+    }
+
+    // ================================================================== owner: assets
+
+    function queueAsset(
+        address asset,
+        address oracle_,
+        uint32 maxStaleness,
+        uint256 minPriceUSD18,
+        uint256 maxPriceUSD18
+    ) external onlyOwner {
+        require(asset.code.length > 0 && oracle_.code.length > 0, "CPC: not a contract");
+        require(maxStaleness > 0, "CPC: staleness");
+        require(minPriceUSD18 > 0 && maxPriceUSD18 >= minPriceUSD18, "CPC: bounds");
+        uint64 eta = uint64(block.timestamp + TIMELOCK);
+        pending[asset] = Pending(oracle_, maxStaleness, minPriceUSD18, maxPriceUSD18, eta);
+        emit AssetQueued(asset, oracle_, eta);
+    }
+
+    function cancelQueuedAsset(address asset) external onlyOwner {
+        delete pending[asset];
+        emit AssetQueueCancelled(asset);
+    }
+
+    function applyAsset(address asset) external onlyOwner {
+        Pending memory p = pending[asset];
+        require(p.eta != 0 && block.timestamp >= p.eta, "CPC: timelock");
+        Asset storage a = assets[asset];
+        if (!a.listed) {
+            // V8: also the re-list path for a delisted asset
+            require(assetList.length < MAX_ASSETS, "CPC: too many assets");
+            uint8 d = IERC20Metadata(asset).decimals();
+            require(d <= 18, "CPC: decimals");
+            a.decimals = d;
+            a.listed = true;
+            assetIndex[asset] = assetList.length;
+            assetList.push(asset);
+        }
+        a.oracle = IPriceOracle(p.oracle);
+        a.maxStaleness = p.maxStaleness;
+        a.minPriceUSD18 = p.minPriceUSD18;
+        a.maxPriceUSD18 = p.maxPriceUSD18;
+        delete pending[asset];
+        emit AssetApplied(asset, p.oracle);
+    }
+
+    function setAssetLimits(address asset, uint256 depositCap, bool depositsEnabled, bool redeemEnabled)
+        external
+        onlyOwner
+    {
+        Asset storage a = assets[asset];
+        require(a.listed, "CPC: not listed");
+        a.depositCap = depositCap;
+        a.depositsEnabled = depositsEnabled;
+        a.redeemEnabled = redeemEnabled;
+        emit AssetLimitsSet(asset, depositCap, depositsEnabled, redeemEnabled);
+    }
+
+    // ------------------------------------------------------------------ V8: delist
+
+    /// @notice Queue removal of an asset. Use when the oracle is dead, the token is
+    ///         unsupported, or the holding is uneconomic.
+    function queueDelist(address asset) external onlyOwner {
+        require(assets[asset].listed, "CPC: not listed");
+        uint64 eta = uint64(block.timestamp + TIMELOCK);
+        delistEta[asset] = eta;
+        emit DelistQueued(asset, eta);
+    }
+
+    function cancelDelist(address asset) external onlyOwner {
+        delete delistEta[asset];
+        emit DelistCancelled(asset);
+    }
+
+    /// @param forcedPriceUSD18 0 to use the oracle, non-zero to override a dead one.
+    ///        Must sit inside the asset's bounds. Forcing is how a stale oracle is
+    ///        escaped when the oracle itself is the failure.
+    function applyDelist(address asset, uint256 forcedPriceUSD18) external onlyOwner {
+        uint64 eta = delistEta[asset];
+        require(eta != 0 && block.timestamp >= eta, "CPC: timelock");
+        Asset storage a = assets[asset];
+        require(a.listed, "CPC: not listed");
+
+        uint256 price;
+        if (forcedPriceUSD18 == 0) {
+            price = _price(asset);
+        } else {
+            require(forcedPriceUSD18 >= a.minPriceUSD18 && forcedPriceUSD18 <= a.maxPriceUSD18,
+                "CPC: bounds");
+            price = forcedPriceUSD18;
+        }
+
+        uint256 avail = availableOf(asset);
+        require(_valueUSD18(asset, avail, price) <= DUST_USD18, "CPC: not dust, drain first");
+
+        a.listed = false;
+        a.depositsEnabled = false;
+        a.redeemEnabled = false;
+        a.depositCap = 0;
+        accounted[asset] = 0;
+
+        uint256 idx = assetIndex[asset];
+        uint256 last = assetList.length - 1;
+        if (idx != last) {
+            address moved = assetList[last];
+            assetList[idx] = moved;
+            assetIndex[moved] = idx;
+        }
+        assetList.pop();
+        delete assetIndex[asset];
+        delete delistEta[asset];
+        delete pending[asset];
+
+        emit DelistApplied(asset, price);
+    }
+
+    // ================================================================== owner: admin
+
+    function setPaused(bool value) external onlyOwner {
+        paused = value;
+        emit PausedSet(value);
+    }
+
+    function setRedeemFeeBps(uint256 bps) external onlyOwner {
+        require(bps <= MAX_REDEEM_FEE_BPS, "CPC: fee too high");
+        redeemFeeBps = bps;
+        emit RedeemFeeSet(bps);
+    }
+
+    function sweepExcess(address token, address to) external onlyOwner nonReentrant {
+        require(to != address(0), "CPC: zero address");
+        uint256 bal = IERC20Metadata(token).balanceOf(address(this));
+        uint256 acc = accounted[token];
+        require(bal > acc, "CPC: no excess");
+        uint256 amount = bal - acc;
+        SafeTransfer.safeTransfer(token, to, amount);
+        emit ExcessSwept(token, to, amount);
+    }
+
+    /// @notice V8: recover CPC sent to the contract by mistake.
+    function sweepCPC(address to) external onlyOwner nonReentrant {
+        require(to != address(0), "CPC: zero address");
+        uint256 amount = balanceOf[address(this)];
+        require(amount > 0, "CPC: no excess");
+        _transfer(address(this), to, amount);
+        emit CpcSwept(to, amount);
+    }
+
+    function transferOwnership(address newOwner) external onlyOwner {
+        require(newOwner != address(0), "CPC: zero owner");
+        pendingOwner = newOwner;
+        emit OwnershipTransferStarted(owner, newOwner);
+    }
+
+    function acceptOwnership() external {
+        require(msg.sender == pendingOwner, "CPC: not pending owner");
+        emit OwnershipTransferred(owner, msg.sender);
+        owner = msg.sender;
+        pendingOwner = address(0);
+    }
+
+    function assetCount() external view returns (uint256) {
+        return assetList.length;
+    }
+}
