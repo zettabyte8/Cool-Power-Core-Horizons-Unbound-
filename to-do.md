@@ -132,20 +132,47 @@ Fun information sources for game:
 --
 
 YouTube channels -
-Adapt 2030 - economy
-Jwtv - strange news
-JasonA - strange news
-Jeff burwick - dollar vigilante + crypto vigilante + vigilante.tv
-The coin beuro - crypto news
-Dutch since - earth quake guy
-Suspicious observers - sun guy
-Stephan burns - solar weather guy
-Daboo7 - general news
-Rated r for retarded - news
-Silver slayer - precious metals news
-Kitco - metals economy news
-Motrika - strange news
-Irish lion guy - strange news
+
+Adapt 2030 - economy - https://m.youtube.com/@Adapt2030
+
+Jwtv - strange news - https://m.youtube.com/@Jworkoutstv
+
+JasonA - strange news - https://m.youtube.com/@JasonAChannel
+
+Jeff burwick - https://m.youtube.com/@jberwick9
+
+Dollar vigilante - https://m.youtube.com/@dollar_vigilante
+
+Crypto vigilante - https://m.youtube.com/@CryptoVigilante
+ 
+Vigilante.tv - https://vigilante.tv/
+
+The coin beuro - crypto news - https://m.youtube.com/@CoinBureau
+
+Dutch since - earth quake guy - https://m.youtube.com/@dutchsinse
+
+Suspicious observers - sun guy - https://m.youtube.com/@SpaceWeatherNewsS0s
+
+Stephan burns - solar weather guy - https://m.youtube.com/@StefanBurns
+
+Daboo7 - general news - https://m.youtube.com/@DAHBOO77
+
+Rated r for retarded - news Commentary - https://m.youtube.com/@Borderline_Artistic
+
+Silver slayer - precious metals news - https://m.youtube.com/@SilverSlayer
+
+Kitco - metals economy news - https://m.youtube.com/@kitco 
+
+Kitco Mining - news - https://m.youtube.com/@KitcoMining
+
+Motrika - strange news - 
+
+Irish lion guy - strange news - https://m.youtube.com/@autodidactic283
+
+Crypto Talks - crypto news - https://m.youtube.com/@CryptoTalks5
+
+Hak5 - technology news - https://m.youtube.com/@hak5
+
 
 --
 
