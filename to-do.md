@@ -31,6 +31,7 @@ Add to cpc horizons unbound game satirical characters that mock humans by doing 
 
 Eventually add a game version that uses meta style glasses to blend real world and game using overlays to provide for real world movement to complete quests - basically people walking around with meta one glasses playing a game that people that aren't wearing the glasses can't see
 
+Have openClaudia character in game create entertainment to promote the cool power core technology horizons unbound game and cpc coin - she can teach the NPCs how to generate entertainment content so the NPCs can earn money via entertaining the real world through their individual YouTube rumble TikTok and other social media platforms - able to make friends with people In the real world and in-game 
 -- 
 
 CPC Coin:
