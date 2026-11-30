@@ -1,0 +1,60 @@
+{
+  "system_name": "Cool Power Core (CPC-Mk4.8)",
+  "revision": "Mk4.8 \u2014 Contract Manufacturing Onboarding, Space ISRU Mission Architecture & Public FAQ",
+  "remediation_governance": {
+    "mission": "Environmental remediation of anthropogenic waste, industrial exhaust, and legacy mineral tailings without disrupting global commerce or harvesting nature.",
+    "virgin_biomass_lockout": {
+      "error_code": "ERR-P05",
+      "response_time_ms": "<10",
+      "sensor": "Optical LIBS plasma spectrometer",
+      "permitted_feedstocks": [
+        "Non-recyclable plastics (CPC-P01)",
+        "Scrap tire-lignin + CaO (CPC-P02)",
+        "Mineral kerogen/gob rock tailings (CPC-P03)",
+        "Space crew waste + regolith organics (CPC-P04)",
+        "Heavy-duty exhaust slipstream (CPC-P05)"
+      ]
+    }
+  },
+  "lineage_summary_mk0_to_mk4_8": {
+    "total_revisions": 22,
+    "total_verified_equations": 88,
+    "milestones": [
+      "Mk0-Mk1: Core 33.6 kV ZVS plasma, 90C cavitated steam (-68.23% threshold), 50 Hz 25x40 mm opposed free-piston linear alternators, Coleman vortex amplifier",
+      "Mk2-Mk3.1: Dual-mode pellet/powder fuel, Earth/Mars/Lunar combustibles, 15 W waste-heat pelletizer, CAD & cold-start storage",
+      "Mk3.2-Mk3.5: AI math audit log (M-01..M-31), strict remediation mandate, mineral 'rock' fuel (<600C carbonate cap), zero-backpressure (-0.20 kPa) Coanda exhaust coupling, fleet ROI",
+      "Mk3.6-Mk3.9: OpenSCAD hardware scripts, 25,000-hr wear & fault schedule, C++17 100 Hz predictive ECU, 50-pod ISO micro-plant",
+      "Mk4.0-Mk4.4: 4-layer HV PCB (104.0 mm slotted creepage), HIL simulator, KiCad board + Gerbers, FastAPI SHA-256 Merkle ledger, SCPI QA bench",
+      "Mk4.5-Mk4.7: PCT/USPTO patent specification, HTML fleet portal, investor pitch deck, CFD-plasma kinetics, ISO 9001/AS9100 work instructions, EPA/DOE grant volume",
+      "Mk4.8: Contract manufacturer onboarding binder (500-u batch), 10-pod Lunar/Martian ISRU habitat micro-grid, public stakeholder executive FAQ"
+    ]
+  },
+  "verified_equations_mk4_8": {
+    "M-85": {
+      "unit_cogs_500u_usd": 1092.82,
+      "batch_cogs_500u_usd": 546410.0,
+      "gross_margin_pct": 61.66,
+      "batch_gross_profit_usd": 878590.0
+    },
+    "M-86": {
+      "cluster_pods": 10,
+      "net_power_w": 4450.0,
+      "annual_mwh": 35.86,
+      "annual_water_l": 17085.5,
+      "crew_water_supported": 13.37,
+      "annual_waste_kg": 22485.2
+    },
+    "M-87": {
+      "lunar_noon_sink_k": 393.15,
+      "radiator_skin_k": 428.15,
+      "double_sided_area_m2": 12.9,
+      "single_sided_per_pod_m2": 2.58
+    },
+    "M-88": {
+      "pm25_reduction_pct": 96.4,
+      "nox_reduction_pct": 88.5,
+      "acoustic_spl_dba_1m": 54.0,
+      "virgin_biomass_pct": 0
+    }
+  }
+}

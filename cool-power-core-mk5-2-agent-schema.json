@@ -1,0 +1,49 @@
+{
+  "system": "Cool Power Core (CPC-Mk5.2)",
+  "revision_count": 23,
+  "lineage": "Mk0 -> Mk5.2",
+  "verified_equations_total": 104,
+  "governance_lockouts": {
+    "ERR_P05_virgin_biomass_lockout_ms": 10,
+    "coanda_exhaust_backpressure_kpa": -0.2
+  },
+  "track_a_disaster_relief_trailer": {
+    "pods": 4,
+    "dry_mass_kg": 311.4,
+    "dc_power_w": 1940.0,
+    "ac_power_w": 1862.4,
+    "daily_energy_kwh": 44.6976,
+    "sterile_water_l_day": 20.352,
+    "waste_remediated_kg_day": 26.784
+  },
+  "track_b_agricultural_skid": {
+    "pods": 12,
+    "duty_hours_yr": 6000,
+    "ac_power_kw": 5.6163,
+    "annual_energy_mwh": 33.6978,
+    "ldpe_mulch_remediated_t_yr": 20.088,
+    "acres_cleared_yr": 133.92,
+    "brine_blowdown_fraction": 0.05,
+    "net_distillate_l_yr": 13320.0,
+    "blended_irrigation_l_yr": 16650.0,
+    "blended_salinity_ppm_tds": 708.0
+  },
+  "equations_mk5_2": {
+    "M-101": {
+      "value": 1862.4,
+      "unit": "W_AC"
+    },
+    "M-102": {
+      "value": 20.352,
+      "unit": "L_per_day"
+    },
+    "M-103": {
+      "value": 13320.0,
+      "unit": "L_per_yr"
+    },
+    "M-104": {
+      "value": 708.0,
+      "unit": "ppm_TDS"
+    }
+  }
+}

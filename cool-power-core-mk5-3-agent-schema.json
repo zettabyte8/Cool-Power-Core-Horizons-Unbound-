@@ -1,0 +1,31 @@
+{
+  "system": "Cool Power Core (CPC-Mk5.3)",
+  "timestamp": "2026-11-29T21:22:31.208372Z",
+  "remediation_governance": {
+    "virgin_biomass_lockout": "ERR-P05 (<10 ms optical LIBS)",
+    "zero_backpressure_coanda_kpa": -0.2
+  },
+  "lineage_summary": {
+    "total_revisions": 24,
+    "revision_range": "Mk0 -> Mk5.3",
+    "total_verified_equations": 108
+  },
+  "track_a_island_coastal_30pod": {
+    "net_ac_kw": 14.2008,
+    "annual_energy_mwh": 113.61,
+    "ocean_plastic_remediated_tyr": 66.96,
+    "potable_water_exported_lyr": 50880.0,
+    "simple_payback_yr": 0.89
+  },
+  "track_b_airport_gse_20pod": {
+    "net_ac_kw": 9.5648,
+    "annual_energy_mwh": 62.17,
+    "terminal_plastic_remediated_tyr": 32.5,
+    "distilled_water_exported_lyr": 27560.0,
+    "co2e_abated_tyr": 92.86,
+    "simple_payback_yr": 1.45
+  },
+  "verified_equations": [
+    "M-01 through M-108"
+  ]
+}

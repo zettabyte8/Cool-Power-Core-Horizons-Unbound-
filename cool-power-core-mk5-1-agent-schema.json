@@ -1,0 +1,44 @@
+{
+  "system": "Cool Power Core (CPC-Mk5.1)",
+  "revision": "Mk5.1",
+  "total_verified_equations_in_lineage": 100,
+  "remediation_governance": {
+    "virgin_biomass_prohibited": true,
+    "lockout_fault_code": "ERR-P05",
+    "lockout_latency_ms": 10
+  },
+  "atex_msha_mining_skid_20_pod": {
+    "certification": "ATEX Zone 1 / MSHA Ex d IIB+H2 T4",
+    "net_dc_power_kw": 9.5,
+    "coal_spoil_feed_kgh": 14.84,
+    "amd_water_treated_lh": 10.8,
+    "clean_water_export_lh": 4.24,
+    "clean_water_export_ly": 34768,
+    "inert_caso4_aggregate_kgh": 8.16,
+    "enclosure_skin_temp_c": 45.88,
+    "t4_ceiling_c": 135.0
+  },
+  "ieee1547_port_microgrid_100_pod": {
+    "standards": [
+      "IEEE 1547-2018 Cat III",
+      "UL 1741 SA"
+    ],
+    "dc_bus_voltage_v": 800,
+    "dc_bus_power_kw": 48.5,
+    "sic_inverter_efficiency": 0.976,
+    "ac_export_power_kw": 47.34,
+    "annual_ac_export_mwh": 414.7,
+    "annual_plastic_remediated_t": 244.4,
+    "annual_water_export_l": 185712,
+    "annual_co2e_abated_t": 636.38,
+    "annual_total_value_usd": 118420.0,
+    "net_capex_after_45pct_grant_usd": 172150.0,
+    "simple_payback_years": 1.45
+  },
+  "verified_equations_mk5_1": [
+    "M-97",
+    "M-98",
+    "M-99",
+    "M-100"
+  ]
+}

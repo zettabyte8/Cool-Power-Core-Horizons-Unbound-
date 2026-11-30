@@ -1,0 +1,33 @@
+{
+  "system": "Cool Power Core (CPC-Mk4.9)",
+  "governance_mandate": "Strict environmental remediation & circular-economy technology; <10 ms optical LIBS virgin-biomass lockout (ERR-P05) active.",
+  "running_lineage": "Mk0 -> Mk4.9 (92 verified equations across 23 engineering revisions)",
+  "equations_M89_M92": {
+    "M-89": {
+      "metric": "ISO 14040 Embodied Carbon & Payback",
+      "embodied_kg_co2e": 247.5,
+      "lifetime_abatement_kg_co2e": 21981.94,
+      "carbon_payback_hrs": 281.48,
+      "carbon_eroi": 88.82
+    },
+    "M-90": {
+      "metric": "40-Pod 800V DC Bus Paralleling",
+      "bus_power_kw": 19.246,
+      "bus_current_a": 24.06,
+      "droop_regulation_pct": 1.2
+    },
+    "M-91": {
+      "metric": "40-Pod Maritime Water & CaO Scrubber",
+      "water_l_hr": 8.48,
+      "water_l_yr": 61056.0,
+      "cao_kg_hr": 0.6478,
+      "swap_interval_hrs": 720.0
+    },
+    "M-92": {
+      "metric": "Interactive Sizing Engine Reference (15-Pod Rail)",
+      "net_capex_usd": 29925.0,
+      "annual_savings_usd": 21952.34,
+      "simple_payback_yr": 1.36
+    }
+  }
+}
