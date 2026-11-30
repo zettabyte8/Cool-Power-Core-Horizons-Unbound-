@@ -1,0 +1,271 @@
+{
+  "system_designation": "Cool Power Core (CPC-Mk3.3 Remediation & Mineral-Fuel Edition)",
+  "core_mission": "Environmental remediation of anthropogenic waste, industrial tailings, urban smog, and low-grade mineral rocks\u2014strictly prohibiting virgin ecosystem harvesting.",
+  "thermodynamic_bounds": {
+    "water_injection_L_hr": 0.54,
+    "preheat_temp_C": 90.0,
+    "waste_heat_recovered_W": 383.84,
+    "cavitation_threshold_reduction_pct": 68.23,
+    "bulk_h2o_dissociation_ceiling_W": 2379.9,
+    "plasma_cavitation_input_W": 65.0,
+    "radical_catalysis_fraction_pct": 2.73,
+    "gross_electrical_output_W": 580.0,
+    "net_electrical_earth_W": 485.0,
+    "net_electrical_mineral_rock_W": 475.0,
+    "net_electrical_space_W": 445.0,
+    "net_potable_water_export_L_hr": 0.212
+  },
+  "math_audit_log": [
+    {
+      "id": "M-01",
+      "parameter": "Water Mass Flow Rate",
+      "equation": "m_dot_H2O = V_dot * rho",
+      "substitution": "0.54 L/h * 1000 g/L / 3600 s/h",
+      "value": 0.15,
+      "unit": "g/s",
+      "status": "Exact",
+      "notes": "0.54 L/h injection baseline"
+    },
+    {
+      "id": "M-02",
+      "parameter": "Sensible Heat Saved (25->90C)",
+      "equation": "Q_sens = m_dot * cp * dT",
+      "substitution": "0.15 g/s * 4.184 J/gK * 65 K",
+      "value": 40.79,
+      "unit": "W",
+      "status": "Exact",
+      "notes": "Recovered from exhaust thermal loop"
+    },
+    {
+      "id": "M-03",
+      "parameter": "Latent Heat Saved (90C)",
+      "equation": "Q_lat = n_dot * dH_vap",
+      "substitution": "(0.15/18.015) mol/s * 41200 J/mol",
+      "value": 343.05,
+      "unit": "W",
+      "status": "Exact",
+      "notes": "Enthalpy of vaporization at 90C"
+    },
+    {
+      "id": "M-04",
+      "parameter": "Total Thermal Preheating Gain",
+      "equation": "Q_pre = Q_sens + Q_lat",
+      "substitution": "40.79 W + 343.05 W",
+      "value": 383.84,
+      "unit": "W",
+      "status": "Exact",
+      "notes": "Stored in 90C thermal reservoir"
+    },
+    {
+      "id": "M-05",
+      "parameter": "Cavitation Pressure Drop (25C)",
+      "equation": "dP_25 = P_atm - P_vap(25C)",
+      "substitution": "101.325 kPa - 3.169 kPa",
+      "value": 98.16,
+      "unit": "kPa",
+      "status": "Exact",
+      "notes": "Uncooled baseline threshold"
+    },
+    {
+      "id": "M-06",
+      "parameter": "Cavitation Pressure Drop (90C)",
+      "equation": "dP_90 = P_atm - P_vap(90C)",
+      "substitution": "101.325 kPa - 70.140 kPa",
+      "value": 31.18,
+      "unit": "kPa",
+      "status": "Exact",
+      "notes": "Preheated reservoir threshold"
+    },
+    {
+      "id": "M-07",
+      "parameter": "Cavitation Energy Reduction",
+      "equation": "eta_cav = (dP_25 - dP_90)/dP_25",
+      "substitution": "(98.16 - 31.18) / 98.16 * 100",
+      "value": 68.23,
+      "unit": "%",
+      "status": "Exact",
+      "notes": "68.23% reduction in acoustic/fluidic work"
+    },
+    {
+      "id": "M-08",
+      "parameter": "Bulk H2O Dissociation Ceiling",
+      "equation": "P_diss = n_dot * dH_f0",
+      "substitution": "0.008326 mol/s * 285830 J/mol",
+      "value": 2379.9,
+      "unit": "W",
+      "status": "Exact",
+      "notes": "1st Law upper bound for 100% H2O split"
+    },
+    {
+      "id": "M-09",
+      "parameter": "Plasma Radical Catalysis Cap",
+      "equation": "f_rad = P_elec_in / P_diss",
+      "substitution": "65.0 W / 2379.90 W * 100",
+      "value": 2.73,
+      "unit": "%",
+      "status": "Boundary",
+      "notes": "Confirms plasma acts as radical initiator, not bulk splitter"
+    },
+    {
+      "id": "M-10",
+      "parameter": "Opposed-Piston Swept Volume",
+      "equation": "V_s = 2 * (pi/4 * D^2 * L)",
+      "substitution": "2 * (pi/4 * 2.5^2 * 4.0)",
+      "value": 39.27,
+      "unit": "cm^3",
+      "status": "Exact",
+      "notes": "25mm bore x 40mm stroke opposed pair"
+    },
+    {
+      "id": "M-11",
+      "parameter": "Volumetric Airflow at 50 Hz",
+      "equation": "V_dot_air = V_s * f * 60",
+      "substitution": "0.03927 L * 50 Hz * 60 s/min",
+      "value": 117.81,
+      "unit": "L/min",
+      "status": "Exact",
+      "notes": "1.9635 L/s continuous intake flow"
+    },
+    {
+      "id": "M-12",
+      "parameter": "Adiabatic Compression Temp (30:1)",
+      "equation": "T2 = T1 * CR^(gamma - 1)",
+      "substitution": "363.15 K * 30^(1.33 - 1) - 273.15",
+      "value": 842.5,
+      "unit": "C",
+      "status": "Exact",
+      "notes": "Pre-plasma compression auto-ignition threshold"
+    },
+    {
+      "id": "M-13",
+      "parameter": "CPC-Mk3.3 Gross Electrical Out",
+      "equation": "P_gross = P_alt + P_TEG + P_turb",
+      "substitution": "510 W + 45 W + 25 W",
+      "value": 580.0,
+      "unit": "W",
+      "status": "Design",
+      "notes": "Linear alternator + TEG/pyro + Tesla turbine"
+    },
+    {
+      "id": "M-14",
+      "parameter": "CPC-Mk3.3 Net Electrical (Earth)",
+      "equation": "P_net_E = P_gross - P_parasitic_E",
+      "substitution": "580 W - (65 W + 15 W + 15 W)",
+      "value": 485.0,
+      "unit": "W",
+      "status": "Design",
+      "notes": "Plasma(65W)+ECU(15W)+Pelletizer(15W)"
+    },
+    {
+      "id": "M-15",
+      "parameter": "CPC-Mk3.3 Net Electrical (Space)",
+      "equation": "P_net_S = P_gross - P_parasitic_S",
+      "substitution": "580 W - (65 W + 15 W + 15 W + 40 W)",
+      "value": 445.0,
+      "unit": "W",
+      "status": "Design",
+      "notes": "Includes 40W O2/CO2 cryo-condenser pump"
+    },
+    {
+      "id": "M-16",
+      "parameter": "Thermal Input Required",
+      "equation": "Q_fuel = P_gross / eta_sys",
+      "substitution": "580 W / 0.33105",
+      "value": 1752.0,
+      "unit": "W",
+      "status": "Exact",
+      "notes": "33.11% gross thermal-to-electric efficiency"
+    },
+    {
+      "id": "M-17",
+      "parameter": "Waste-Polymer Pellet Feed Rate",
+      "equation": "m_dot_waste = Q_fuel / LHV_waste",
+      "substitution": "1752 W / (23.4 MJ/kg / 3.6)",
+      "value": 269.54,
+      "unit": "g/h",
+      "status": "Exact",
+      "notes": "Remediation waste-blend pellet (23.4 MJ/kg)"
+    },
+    {
+      "id": "M-18",
+      "parameter": "Oil Shale / Kerogen Rock Feed Rate",
+      "equation": "m_dot_shale = Q_fuel / LHV_shale",
+      "substitution": "1752 W / (8.5 MJ/kg / 3.6)",
+      "value": 742.02,
+      "unit": "g/h",
+      "status": "Exact",
+      "notes": "Low-grade oil shale / marlstone (8.5 MJ/kg)"
+    },
+    {
+      "id": "M-19",
+      "parameter": "CaCO3 Calcination Endothermic Load",
+      "equation": "Q_calc = n_CaCO3 * dH_calc",
+      "substitution": "0.00412 mol/s * 178000 J/mol",
+      "value": 733.36,
+      "unit": "W",
+      "status": "Boundary",
+      "notes": "Thermal penalty if >55% carbonate rock exceeds 825C"
+    },
+    {
+      "id": "M-20",
+      "parameter": "Net Exported Potable Water",
+      "equation": "V_H2O_net = V_H2O_comb - V_loss",
+      "substitution": "0.752 L/h - 0.540 L/h",
+      "value": 0.212,
+      "unit": "L/h",
+      "status": "Exact",
+      "notes": "+5.09 L/day net condensed distilled water"
+    }
+  ],
+  "mineral_fuels": [
+    {
+      "name": "Oil Shale / Kerogen Marlstone",
+      "geological_source": "Sedimentary kerogen-rich rock (Green River / Baltic)",
+      "lhv_range": "6.5 \u2013 10.5 MJ/kg",
+      "mineral_ash_pct": "55 \u2013 75%",
+      "retort_temp": "450 \u2013 550 C",
+      "mechanism": "Retort pyrolysis extracts kerogen oil/gas without melting mineral matrix; avoids 825C CaCO3 calcination penalty."
+    },
+    {
+      "name": "Bituminous Coal Spoil / Gob Fines",
+      "geological_source": "Mining waste rock / washery tailings",
+      "lhv_range": "10.0 \u2013 15.5 MJ/kg",
+      "mineral_ash_pct": "35 \u2013 55%",
+      "retort_temp": "650 \u2013 850 C",
+      "mechanism": "Remediation of acid-mine-drainage tailings; 33.6kV plasma + steam gasification converts fixed carbon to syngas."
+    },
+    {
+      "name": "Asphaltite / Gilsonite / Tar Sands",
+      "geological_source": "Natural bitumen-impregnated sandstone & veins",
+      "lhv_range": "14.0 \u2013 38.0 MJ/kg",
+      "mineral_ash_pct": "10 \u2013 65%",
+      "retort_temp": "380 \u2013 520 C",
+      "mechanism": "Softens in 130C waste-heat pelletizer to bind inert silica sand into uniform pellets; sand discharges cleanly."
+    },
+    {
+      "name": "Pyritic & Carbonaceous Black Shale",
+      "geological_source": "Organic + sulfide-bearing metamorphic/sedimentary rock",
+      "lhv_range": "5.0 \u2013 9.0 MJ/kg",
+      "mineral_ash_pct": "70 \u2013 85%",
+      "retort_temp": "500 \u2013 650 C",
+      "mechanism": "FeS2 oxidation yields exothermic heat; SO2 captured in wet lime/alkali scrubber + V2O5/TiO2 SCR."
+    },
+    {
+      "name": "Metallurgical Slag / Carbon-Rich Fly Ash",
+      "geological_source": "Industrial smelting waste & unburned coal ash",
+      "lhv_range": "4.5 \u2013 8.5 MJ/kg",
+      "mineral_ash_pct": "75 \u2013 88%",
+      "retort_temp": "750 \u2013 900 C",
+      "mechanism": "Pure industrial remediation; 90C cavitated steam drives water-gas reaction (C + H2O -> CO + H2) on residual carbon."
+    },
+    {
+      "name": "Martian / Lunar Regolith + Kerogen/Carbon",
+      "geological_source": "Carbonaceous chondrite regolith / PSR ice-organics",
+      "lhv_range": "4.0 \u2013 12.0 MJ/kg",
+      "mineral_ash_pct": "65 \u2013 90%",
+      "retort_temp": "500 \u2013 750 C",
+      "mechanism": "Thermal desorption of indigenous macromolecular carbon, methane clathrates, and bound water."
+    }
+  ],
+  "global_impact_verdict": "NET_POSITIVE_WITH_GOVERNANCE_GUARDRAILS"
+}

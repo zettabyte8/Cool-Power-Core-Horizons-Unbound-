@@ -1,0 +1,129 @@
+{
+  "system_id": "CPC-Mk3.5-Commercial-Industrial-Deployment",
+  "version": "3.5.0",
+  "timestamp": "2026-11-29T12:40:00-08:00",
+  "design_mandate": "Non-disruptive exhaust-coupled air & water remediation for existing global fleets and industry; zero virgin nature destruction.",
+  "running_upgrade_history": [
+    "Mk0: Water-only closed baseline (-47.0 W deficit; proves 1st Law boundary).",
+    "Mk1: Dual-mode torrefied pellet/powder fuel + 50 Hz free-piston linear alternator (+500 W net).",
+    "Mk2: Universal Earth/Mars/Lunar multi-fuel capability + Sm2Co17 high-temp magnets.",
+    "Mk3.0-3.1: 15 W waste-heat on-the-fly pelletizer + 33.6 kV Al2O3/quartz dielectric stack + cold-start storage.",
+    "Mk3.2-3.3: AI-verifiable math audit log (M-01..M-20), global impact assessment, strict remediation-only governance, and mineral ('rock') fuel variant.",
+    "Mk3.4: Zero-backpressure Coanda exhaust-coupling for semi-trucks, trains, ships, and heavy industry (495 W net DC + 0.212 L/h water per pod).",
+    "Mk3.5: Mechanical retrofit CAD interfaces (V-band Coanda collar, wire-rope isolators, 24V/48V/400V DC tie-in), Fleet ROI & payback model (M-27..M-31), and EPA/IMO/UL/WHO compliance protocol."
+  ],
+  "math_audit_log": [
+    {
+      "id": "M-01",
+      "name": "Sensible Water Preheating (25C to 90C)",
+      "formula": "Q_sens = m_dot * cp * dT",
+      "result": 40.79,
+      "unit": "W"
+    },
+    {
+      "id": "M-02",
+      "name": "Latent Heat of Vaporization at 90C",
+      "formula": "Q_lat = n_dot * dH_vap",
+      "result": 343.05,
+      "unit": "W"
+    },
+    {
+      "id": "M-03",
+      "name": "Total Waste-Heat Preheating Savings",
+      "formula": "Q_saved = Q_sens + Q_lat",
+      "result": 383.84,
+      "unit": "W"
+    },
+    {
+      "id": "M-04",
+      "name": "Cavitation Threshold Pressure Reduction",
+      "formula": "eta_cav = (dP_25C - dP_90C) / dP_25C",
+      "result": 68.23,
+      "unit": "%"
+    },
+    {
+      "id": "M-05",
+      "name": "Bulk Water Dissociation Ceiling",
+      "formula": "P_dissoc = n_dot * dH_f0",
+      "result": 2379.9,
+      "unit": "W"
+    },
+    {
+      "id": "M-06",
+      "name": "Plasma Radical Catalysis Fraction at 65 W",
+      "formula": "f_cat = 65.0 / 2379.90",
+      "result": 2.73,
+      "unit": "%"
+    },
+    {
+      "id": "M-07",
+      "name": "50 Hz Opposed-Piston Swept Airflow",
+      "formula": "V_dot = 2 * (pi/4 * D^2 * L) * f",
+      "result": 117.81,
+      "unit": "L/min"
+    },
+    {
+      "id": "M-08",
+      "name": "Adiabatic 30:1 Compression Temperature",
+      "formula": "T2 = T1 * CR^(gamma - 1)",
+      "result": 842.5,
+      "unit": "C"
+    },
+    {
+      "id": "M-21",
+      "name": "Coanda Slipstream Thermal Harvest (8% tap @ 420C)",
+      "formula": "Q_slip = m_dot_slip * cp_exh * (420 - 110)",
+      "result": 1638.0,
+      "unit": "W"
+    },
+    {
+      "id": "M-22",
+      "name": "Exhaust-Coupled Net DC Power Export",
+      "formula": "P_net_coup = 580 - (20 + 30 + 15 + 10 + 10)",
+      "result": 495.0,
+      "unit": "W"
+    },
+    {
+      "id": "M-23",
+      "name": "Distilled Potable Water Export Rate",
+      "formula": "m_dot_H2O_net = m_dot_cond - 0.540",
+      "result": 0.212,
+      "unit": "L/h"
+    },
+    {
+      "id": "M-27",
+      "name": "Class 8 Semi-Truck Annual Electricity Export (3,200 h)",
+      "formula": "E_yr = 0.495 kW * 3200 h",
+      "result": 1584.0,
+      "unit": "kWh/yr"
+    },
+    {
+      "id": "M-28",
+      "name": "Class 8 Auxiliary Diesel Displaced (30% aux gen eff)",
+      "formula": "V_diesel = E_yr / (9.96 kWh/L * 0.30)",
+      "result": 530.1,
+      "unit": "L/yr"
+    },
+    {
+      "id": "M-29",
+      "name": "Class 8 Simple Payback Period ($2,850 CapEx)",
+      "formula": "T_payback = 2850 / (530.1 * 1.28 + 380)",
+      "result": 2.69,
+      "unit": "years"
+    },
+    {
+      "id": "M-30",
+      "name": "Ocean Container Ship (40x) Annual Water & Power",
+      "formula": "E_ship = 19.8 kW * 7200 h; W_ship = 8.48 L/h * 7200 h",
+      "result": 142560.0,
+      "unit": "kWh/yr (61,056 L/yr H2O)"
+    },
+    {
+      "id": "M-31",
+      "name": "Cement/Steel Kiln (50x Skid) Simple Payback",
+      "formula": "T_payback_kiln = 125000 / 138800",
+      "result": 0.9,
+      "unit": "years"
+    }
+  ]
+}

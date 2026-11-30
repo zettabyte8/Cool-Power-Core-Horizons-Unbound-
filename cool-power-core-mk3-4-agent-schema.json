@@ -1,0 +1,98 @@
+{
+  "system_id": "CPC-Mk3.4-Industrial-Remediation",
+  "mandate": "Pragmatic environmental remediation of heavy transport, industrial exhaust, anthropogenic waste, and mineral tailings without disrupting global commerce or destroying virgin nature.",
+  "retrofit_unit_metrics": {
+    "slipstream_fraction": 0.015,
+    "slipstream_mass_flow_kg_s": 0.0048,
+    "harvested_exhaust_heat_W": 1638.0,
+    "waste_heat_reservoir_recovery_W": 383.844,
+    "cavitation_barrier_reduction_pct": 68.229,
+    "gross_electrical_W": 580.0,
+    "parasitic_load_W": 85.0,
+    "net_auxiliary_export_W": 495.0,
+    "distilled_water_export_L_hr": 0.212,
+    "exhaust_backpressure_Pa": -200.0
+  },
+  "platform_scaling": [
+    {
+      "platform": "Class 8 Semi-Truck",
+      "units": 1,
+      "net_power_W": 495,
+      "water_L_hr": 0.212,
+      "diesel_saved_L_yr": 530
+    },
+    {
+      "platform": "Freight Locomotive",
+      "units": 8,
+      "net_power_W": 3960,
+      "water_L_hr": 1.696,
+      "diesel_saved_L_yr": 4240
+    },
+    {
+      "platform": "Ocean Container Ship",
+      "units": 40,
+      "net_power_W": 19800,
+      "water_L_hr": 8.48,
+      "diesel_saved_L_yr": 21200
+    },
+    {
+      "platform": "Industrial Kiln / Steel Skid",
+      "units": 50,
+      "net_power_W": 24750,
+      "water_L_hr": 10.6,
+      "diesel_saved_L_yr": 26500
+    }
+  ],
+  "math_verification_log": {
+    "M-01": {
+      "name": "Q_sens",
+      "value": 40.794,
+      "unit": "W"
+    },
+    "M-02": {
+      "name": "Q_lat",
+      "value": 343.05,
+      "unit": "W"
+    },
+    "M-03": {
+      "name": "Q_waste_rec",
+      "value": 383.844,
+      "unit": "W"
+    },
+    "M-04": {
+      "name": "cav_red",
+      "value": 68.229,
+      "unit": "%"
+    },
+    "M-05": {
+      "name": "P_diss_ceiling",
+      "value": 2379.9,
+      "unit": "W"
+    },
+    "M-21": {
+      "name": "m_exh_cpc",
+      "value": 0.0048,
+      "unit": "kg/s"
+    },
+    "M-22": {
+      "name": "Q_exh_slip",
+      "value": 1638.0,
+      "unit": "W"
+    },
+    "M-24": {
+      "name": "P_net_ret",
+      "value": 495.0,
+      "unit": "W"
+    },
+    "M-25": {
+      "name": "V_diesel_saved_truck",
+      "value": 530.0,
+      "unit": "L/yr"
+    },
+    "M-26": {
+      "name": "W_water_ship_yr",
+      "value": 61056.0,
+      "unit": "L/yr"
+    }
+  }
+}
