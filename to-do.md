@@ -173,6 +173,7 @@ Crypto Talks - crypto news - https://m.youtube.com/@CryptoTalks5
 
 Hak5 - technology news - https://m.youtube.com/@hak5
 
+Joker - social commentary - https://www.facebook.com/profile.php?id=61587418400637
 
 --
 
