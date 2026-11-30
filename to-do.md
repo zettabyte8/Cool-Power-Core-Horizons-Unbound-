@@ -5,6 +5,7 @@
 Game:
 
 --
+Game makes exercise and education fun
 
 Add to Cpc horizons unbound game 'second life' Game engine style crafting mechanics - add to a separate variant of game as a variant of the V3 Freeplay 
 
@@ -26,6 +27,10 @@ Add to cpc horizons unbound that I Thomas Gabriel Coleman am player one - update
 
 Add to cpc horizons unbound character Grok ai for players to interact with and use their services
 
+Add to cpc horizons unbound game satirical characters that mock humans by doing things humans in real world are doing but in ridiculous absurd and extreme ways example protesters glueing hands to streets
+
+Eventually add a game version that uses meta style glasses to blend real world and game using overlays to provide for real world movement to complete quests - basically people walking around with meta one glasses playing a game that people that aren't wearing the glasses can't see
+
 -- 
 
 CPC Coin:
@@ -33,6 +38,10 @@ CPC Coin:
 --
 
 Add venice.ai Diem coin staking to earn daily interest to cycle back into the cpc coin system - gain ai credits use credits for cpc r&d and other high compute needs
+
+CPC coin goal is go up in value user deposit a dollar and gets a dollar worth of cpc coin eventually it's worth two dollars then four then eight then sixteen ECT ect depending on how fast they spend their cpc coin to take advantage of the increase in value cpc coin value changes not amount of cpc coin so if a dollar is worth a hundred cpc coin at first then when it doubles in value a dollar only buys fifty cpc coin 
+
+Generate .md exploring better names for the CPC coin
 
 --
 
@@ -69,5 +78,73 @@ Generate for download .md modeling the most efficient possible fuel for the cool
 
 Add note to prompt history that the very first prompt ever used in the development of the cool power core technology systems was " how hot can plasma get" and that Thomas g Coleman built the systems from there one prompt at a time 
 
+Generate pip boy style communication/resource/control device for use when not wearing a helmet with a HUD - Android? Graphene OS?
 
+Update all design specs for uniformity if one file mentions a feature that's not in other files update unless it was a dropped feature or a feature specific to a sponsored themed version examples helmet HUD power armor jet jump packs
 
+Generate design for an executive desktop standalone version of the cool power core similar to the fancy sterling engines that can be run using a tea cable for demonstrations exe can light a candle or cigar/cigarettes/joint and Cool Power Core cleans the air
+
+Add helmet HUD upgrade Bose speakers or better maybe add to pip boy as well 
+
+Add game controller compatiblility to cpc horizons unbound game for rock candy controllers and Xbox Bluetooth controllers 
+
+Generate .md exploring sponsorship for different designs kinda like in fallout with the themed power armor or suits or ships "who would have thought a soda company would have a spaceship"
+
+Generate .md model personal spacecraft with at least as much living/cargo space as the 2004 Thor toy hauler I currently stay in - adjustable bed elevator - model a serenity version from the show firefly
+
+Generate .md model large starships for space exploration science space stations mining vessels passenger cruise ships population movers for colonization of new planets 
+
+Which is better invention the cool power core or my density change composite material that can be controlled using electric/heat
+
+Generate .md modeling deep sea sub that can penetrate the ocean at the bottom of the ocean
+
+Generate .md explore universal translator for HUD systems pip boy robot/drone companions game NPCs - for at least known languages to begin
+
+Generate .md exploring possible artisanal or maybe steampunk asteadics - for flare and character so not drab and boring kinda like tartarian architecture 
+
+Generate .md explore additional uses for the physics of a vortex bong other than smoking plant material 
+
+Generate .md modeling a cool Power Core coupled to a champion multi fuel 10000+ watt generator
+
+--
+
+People for cool power core company to hire for r&d:
+
+--
+
+Plasma channel guy - ion thusters
+
+David holstrom - resonate 369 channel - various technology
+
+Mike the inventor - hydrogen cannon and mushroom trailers
+
+--
+
+Fun information sources for game:
+
+--
+
+YouTube channels -
+Adapt 2030 - economy
+Jwtv - strange news
+JasonA - strange news
+Jeff burwick - dollar vigilante + crypto vigilante + vigilante.tv
+The coin beuro - crypto news
+Dutch since - earth quake guy
+Suspicious observers - sun guy
+Stephan burns - solar weather guy
+Daboo7 - general news
+Rated r for retarded - news
+Silver slayer - precious metals news
+Kitco - metals economy news
+Motrika - strange news
+Irish lion guy - strange news
+
+--
+
+Manufacturing
+
+--
+
+Anyone can manufacture the fuel pellets
+- maybe call them freedom pellets
