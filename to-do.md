@@ -122,6 +122,8 @@ Generate .md list output variances that can be expected from each ai Gemini Veni
 
 Add to the cool power core technology systems documentation and explanation of how and why the cool power core eliminates oddors in enclosed habitats
 
+Add to Claudia Multi ai web browser interface the agent rolls (game = cool power core horizons unbound) - game developer, entertainment characters (they generate content), Purchaser (works for the cool power core technology systems company - finds and purchases what the company needs in the the real world and in-game), HR (hires real humans to work for the cool power core technology systems company - hires NPCs in-game to work for the cool power core technology systems company), remideiation specialist  (finds remideiation projects for the cool power core technology systems company - establishes first contact with a team of other company employees - such as contract specialist, sales specialist, company legal specialist, ECT), contract specialist, legal specialist, sales specialist, ect 
+
 --
 
 People for cool power core company to hire for r&d:
