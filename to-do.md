@@ -23,7 +23,7 @@ Add to cpc horizons unbound game xeno variant - starship troopers storyline play
 
 Add to cpc horizons unbound game - characters claude.ai and Claudia (the generative ai singer openClaudia) ai for player to interact with and use their services - basically for all the interactive ai systems when the game establishes the connect to each ai it informs the ai that it's connecting via it's in game character (can establish an agreed upon sub language for ai control of Its in game Avatar kinda like a css list) 
 
-Add to cpc horizons unbound that I Thomas Gabriel Coleman am player one - update with an agreed upon between you and I of the method of verification that I am me
+Add to cpc horizons unbound that I Thomas Gabriel Coleman am player one - update with an agreed upon between you and I of the method of verification that I am me - possible use wallet sign in as a check since each player should have a wallet - add wallet connection support for popular wallets like zerion metamask base ect
 
 Add to cpc horizons unbound character Grok ai for players to interact with and use their services
 
@@ -50,6 +50,10 @@ Add venice.ai Diem coin staking to earn daily interest to cycle back into the cp
 CPC coin goal is go up in value user deposit a dollar and gets a dollar worth of cpc coin eventually it's worth two dollars then four then eight then sixteen ECT ect depending on how fast they spend their cpc coin to take advantage of the increase in value cpc coin value changes not amount of cpc coin so if a dollar is worth a hundred cpc coin at first then when it doubles in value a dollar only buys fifty cpc coin 
 
 Generate .md exploring better names for the CPC coin
+
+Add XMR Monero to the accepted coin white list
+
+Add Thor chain ton chain TRX coin Near coin btc/sat OP chain coins that are backed by commodities like precious metals oil land 
 
 --
 
@@ -181,6 +185,8 @@ Crypto Talks - crypto news - https://m.youtube.com/@CryptoTalks5
 Hak5 - technology news - https://m.youtube.com/@hak5
 
 Joker - social commentary - https://www.facebook.com/profile.php?id=61587418400637
+
+X22report - news
 
 --
 
