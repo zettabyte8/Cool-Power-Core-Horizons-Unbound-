@@ -124,6 +124,8 @@ Add to the cool power core technology systems documentation and explanation of h
 
 Add to Claudia Multi ai web browser interface the agent rolls (game = cool power core horizons unbound) - game developer, entertainment characters (they generate content), Purchaser (works for the cool power core technology systems company - finds and purchases what the company needs in the the real world and in-game), HR (hires real humans to work for the cool power core technology systems company - hires NPCs in-game to work for the cool power core technology systems company), remideiation specialist  (finds remideiation projects for the cool power core technology systems company - establishes first contact with a team of other company employees - such as contract specialist, sales specialist, company legal specialist, ECT), contract specialist, legal specialist, sales specialist, ect 
 
+The cool power core Claudia Multi ai web browser interface is enduse is intended for anyone and everyone to use so other than the name it shouldn't have any cool power core technology systems information embedded within it or it's agent roles - the cool power core specific agents and information should be a separate injectable for the version of the Claudia web interface I use 
+
 --
 
 People for cool power core company to hire for r&d:
