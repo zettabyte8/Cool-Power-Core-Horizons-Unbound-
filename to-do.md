@@ -35,6 +35,10 @@ Have openClaudia character in game create entertainment to promote the cool powe
 
 Make cool Power Core Horizons Unbound game multiplayer online compatible if feasible
 
+Use the media I provided on Facebook and as url's - the games free so I should be able to throw anything I want in it as content if the content owners throw a fit can pay them once the company is profitable but really they should be happy for the free publicity and being featured in the game
+
+In the non educational versions of the game that are just for entertainment part of the background World-Building storyline is the majority of conspiracies are real
+
 -- 
 
 CPC Coin:
@@ -186,3 +190,14 @@ Manufacturing
 
 Anyone can manufacture the fuel pellets
 - maybe call them freedom pellets
+
+--
+
+Cool Power Core Claudia Web Interface
+
+--
+
+I like the Gemini "openclaudia-power-core-v2.html" 
+version web interface Layout - it just didn't fit my browser window properly and I couldn't scroll or adjust the areas to see all options but otherwise I liked the layout I liked the V3-V4 amount of ai's and options to choose from - update HTML 
+
+I like the new additions made by Claude ai To the cool power core Claudia web interface but the API fetcher is still to technical for non technical people need more explanation/instructions - update HTML 
