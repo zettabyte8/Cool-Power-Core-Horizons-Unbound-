@@ -1,0 +1,214 @@
+
+
+<header>
+  <div class="brand">⚡ <span>OpenClaudia</span> Power Core <span class="badge">v5.0</span></div>
+  <div class="controls">
+    <select id="provider" aria-label="AI provider"></select>
+    <span class="chip" id="statusChip">Not set up</span>
+    <button class="btn">⚙ Set up</button>
+    <button class="btn" title="Smaller text">A−</button>
+    <button class="btn" title="Reset text">A</button>
+    <button class="btn" title="Larger text">A+</button>
+    <button class="btn" title="Reset panel sizes">⤢</button>
+    <button class="btn" title="Theme">🌓</button>
+    <button class="btn" title="Help">?</button>
+  </div>
+</header>
+
+<div class="app-body">
+  <aside>
+    <div class="sidebar-top">
+      <input type="search" id="skillSearch" placeholder="🔍 Search skills..." aria-label="Search skills">
+      <div class="cat-pills" id="catPills"></div>
+    </div>
+    <div class="skill-list" id="skillList"></div>
+    <div class="sidebar-footer">
+      <button class="btn" style="flex:1; justify-content:center">➕ New / Edit</button>
+      <button class="btn" title="Backup">💾</button>
+      <button class="btn" title="Restore">📂</button>
+      <input type="file" id="importFile" accept=".json" style="display:none">
+    </div>
+  </aside>
+
+  <div class="splitter" id="sideSplitter" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize sidebar"></div>
+
+  <main>
+    <div class="tabs" role="tablist">
+      <button class="tab active">🚀 Studio</button>
+      <button class="tab">⚙ Set up</button>
+      <button class="tab">⛓️ Pipeline</button>
+      <button class="tab">🛠️ SKILL.md</button>
+      <button class="tab">🕒 History (<span id="histCount">0</span>)</button>
+      <button class="tab">📖 How it works</button>
+    </div>
+
+    <div class="tab-panel active" id="tab-studio">
+      <div class="brand-bar">
+        <div class="field-group"><label for="brandName">Brand / Product</label>
+          <input type="text" id="brandName" placeholder="e.g. Acme Cloud"></div>
+        <div class="field-group"><label for="brandAudience">Who it's for</label>
+          <input type="text" id="brandAudience" placeholder="e.g. small business owners"></div>
+        <div class="field-group"><label for="brandTone">Voice</label>
+          <input type="text" id="brandTone" placeholder="e.g. direct, friendly"></div>
+      </div>
+
+      <div class="output-shell">
+        <div class="output-header">
+          <div class="output-meta">
+            <strong id="activeSkillBadge" style="color:var(--accent)">SEO Content Audit</strong>
+            <span id="wordStats">0 words</span>
+            <span id="timer"></span>
+          </div>
+          <div class="output-actions">
+            <button class="btn btn-sm" id="rawBtn">Raw</button>
+            <button class="btn btn-sm">⛓️ Chain → Input</button>
+            <button class="btn btn-sm">📋 Copy</button>
+            <button class="btn btn-sm">⬇️ .MD</button>
+            <button class="btn btn-sm">⬇️ .HTML</button>
+          </div>
+        </div>
+        <div class="output-box" id="outputBox" tabindex="0" aria-live="polite"></div>
+        <button class="btn btn-sm jump" id="jumpBtn">↓ Latest</button>
+      </div>
+
+      <div class="splitter-h" id="composerSplitter" role="separator" aria-orientation="horizontal" tabindex="0" aria-label="Resize input box"></div>
+
+      <div class="composer">
+        <textarea id="userInput" placeholder="Describe your product, paste a URL, or paste a draft... (Ctrl+Enter runs)"></textarea>
+        <div class="composer-btns">
+          <button class="btn btn-primary" id="runBtn">▶ Run Skill</button>
+          <button class="btn" id="clearBtn">✕ Clear</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel scroll" id="tab-setup">
+      <div class="card">
+        <h3>1. Pick an AI</h3>
+        <p class="hint">Each card says what the service is, what it costs, and how to get a key. Green ones are free to start.</p>
+        <div class="prov-grid" id="provGrid"></div>
+      </div>
+
+      <div class="card" id="keyCard">
+        <h3>2. Get a key</h3>
+        <div id="keySteps"></div>
+        <p class="hint" id="keyNote"></p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+          <input type="password" id="apiKey" placeholder="Paste the key here" style="flex:1 1 240px" autocomplete="off" aria-label="API key">
+          <button class="btn" id="visBtn">Show</button>
+          <button class="btn btn-primary">Test it</button>
+          <button class="btn">Forget key</button>
+        </div>
+        <div class="test-out" id="testOut" role="status"></div>
+      </div>
+
+      <div class="card">
+        <h3>3. Choose a model</h3>
+        <p class="hint">A "model" is the specific brain you're talking to. Different models are faster, smarter, or cheaper. If unsure, leave the default.</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+          <select id="modelSel" style="flex:1 1 240px" aria-label="Model"></select>
+          <button class="btn">↻ Refresh list</button>
+        </div>
+        <details style="margin-top:10px;">
+          <summary>Type a model name manually</summary>
+          <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap;">
+            <input type="text" id="modelManual" placeholder="model-name" style="flex:1 1 220px">
+            <button class="btn">Use this</button>
+          </div>
+        </details>
+      </div>
+
+      <div class="card">
+        <h3>4. Extras</h3>
+        <div style="display:flex; gap:14px; flex-wrap:wrap; align-items:center;">
+          <label class="hint">Creativity <input type="number" id="temp" min="0" max="2" step="0.1" value="0.7" style="width:70px"></label>
+          <label class="hint"><input type="checkbox" id="stream" checked=""> Show words as they arrive</label>
+          <label class="hint"><input type="checkbox" id="beginner" checked=""> Beginner mode (hide jargon)</label>
+        </div>
+        <p class="hint" style="margin-bottom:0">Creativity 0.7 is a good default. Lower is more predictable, higher is more surprising.</p>
+      </div>
+    </div>
+
+    <div class="tab-panel scroll" id="tab-pipeline">
+      <div class="card">
+        <h3>⛓️ Chain skills automatically</h3>
+        <p>Each step feeds its output into the next. Useful for audit → draft → schedule.</p>
+        <div id="pipelineSteps"></div>
+        <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+          <select id="pipelineSkillSelect"></select>
+          <button class="btn">➕ Add step</button>
+          <button class="btn">⚡ Load preset</button>
+          <button class="btn">🗑 Clear</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Starting brief</h3>
+        <textarea id="pipelineSeed" style="width:100%; height:80px; margin-bottom:10px" placeholder="Describe the product or campaign for step 1..."></textarea>
+        <button class="btn btn-primary" id="runPipelineBtn">▶ Run all steps</button>
+      </div>
+      <div class="card" id="pipeCard" style="display:none">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px">
+          <h3 style="margin:0">Pipeline output</h3>
+          <button class="btn btn-sm">⬇️ .MD</button>
+        </div>
+        <div id="pipeOut" class="output-box" style="border-radius:8px; max-height:440px"></div>
+      </div>
+    </div>
+
+    <div class="tab-panel scroll" id="tab-editor">
+      <div class="card">
+        <h3>🛠️ Edit the current skill</h3>
+        <p>A skill is a saved instruction set. Change it, or save a new one for yourself.</p>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px">
+          <div class="field-group"><label>Name</label><input type="text" id="editName"></div>
+          <div class="field-group"><label>Category</label><input type="text" id="editCat"></div>
+        </div>
+        <div class="field-group" style="margin-bottom:10px"><label>Short description</label><input type="text" id="editDesc"></div>
+        <div class="field-group" style="margin-bottom:12px"><label>Instructions</label>
+          <textarea id="editPrompt" style="height:220px; font-family:ui-monospace,monospace"></textarea></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap">
+          <button class="btn btn-primary">💾 Update this skill</button>
+          <button class="btn">➕ Save as new</button>
+          <button class="btn" style="color:var(--danger)">↺ Restore built-ins</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel scroll" id="tab-history">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px">
+          <h3 style="margin:0">🕒 History</h3>
+          <button class="btn btn-sm">🗑 Clear</button>
+        </div>
+        <div id="historyList"></div>
+      </div>
+    </div>
+
+    <div class="tab-panel scroll" id="tab-docs">
+      <div class="card">
+        <h3>📖 How this works</h3>
+        <p>This page runs entirely in your browser. There is no server in between. Your key is saved only in this browser's storage, and requests go straight from this tab to whichever AI you picked.</p>
+        <p><strong>Why the setup asks for a key:</strong> the AI companies charge for use, so they need to know who is asking. A key is a long password that identifies your account. It is not your login password, and it can be revoked at any time from the same page you got it from.</p>
+        <p><strong>If a key leaks:</strong> revoke it at the provider and make a new one. Nothing else is exposed.</p>
+        <p><strong>Layout:</strong> drag the divider on the left to widen the skill list. Drag the strip above the text box to make it taller. <kbd>A−</kbd>/<kbd>A+</kbd> scales text, <kbd>⤢</kbd> resets. Sizes are remembered.</p>
+        <p><strong>Shortcuts:</strong> <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>Enter</kbd> run or stop. <kbd>Esc</kbd> closes dialogs.</p>
+      </div>
+      <div class="card">
+        <h3>What the buttons do</h3>
+        <ul>
+          <li><strong>Chain → Input</strong> — puts the current output into the text box so you can build on it.</li>
+          <li><strong>Raw</strong> — toggles between formatted and plain text, for copying exact markdown.</li>
+          <li><strong>Backup / Restore</strong> — saves your skills and history to a file, and loads it back.</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="helpModal"><div class="modal">
+  <h3>Help</h3>
+  <p class="hint">First time? Open <strong>⚙ Set up</strong> and follow the four steps. Green cards are free.</p>
+  <p class="hint"><kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>Enter</kbd> run or stop · <kbd>Esc</kbd> close · <kbd>Alt</kbd>+arrows resize panels</p>
+  <div class="modal-actions"><button class="btn btn-primary">Close</button></div>
+</div></div>
+

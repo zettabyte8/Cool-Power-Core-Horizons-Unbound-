@@ -1,0 +1,114 @@
+
+
+<header>
+  <div class="brand">⚡ <span>OpenClaudia</span> Venice <span class="badge-v">edition</span></div>
+  <div class="toolbar">
+    <select id="modelId" aria-label="Venice model"></select>
+    <button title="Refresh model list">↻</button>
+    <input type="password" id="apiKey" placeholder="Venice API key..." aria-label="API key" autocomplete="off">
+    <button id="webBtn" title="Web search">🌐 Web</button>
+    <button id="sysBtn" title="Include Venice system prompt">📜 Sys</button>
+    <label class="hint" for="temp">Temp</label>
+    <input type="number" id="temp" min="0" max="2" step="0.1" value="0.7" aria-label="Temperature" style="width:64px">
+    <button>🏢 Brand</button>
+    <button>🚀 Pipelines</button>
+    <button>📜 History</button>
+    <button>A−</button><button>A</button><button>A+</button>
+    <button title="Reset layout">⤢</button>
+    <button title="Theme">🌓</button>
+    <button>?</button>
+  </div>
+</header>
+
+<main>
+  <aside>
+    <input type="search" id="skillSearch" placeholder="Search skills..." aria-label="Search skills">
+    <select id="catFilter" aria-label="Category filter"></select>
+    <div class="skill-list" id="skillList"></div>
+    <button>✏️ Edit / Add SKILL.md</button>
+  </aside>
+
+  <div class="splitter" id="sideSplitter" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize sidebar"></div>
+
+  <section class="workspace">
+    <div class="subbar">
+      <div class="subbar-left">
+        <strong id="activeSkillTitle">SEO Content Audit</strong>
+        <span class="stats" id="wordStats"> · 0 words</span>
+        <span class="stats" id="timer"></span>
+      </div>
+      <div class="subbar-actions">
+        <button id="viewToggle">👁 Rendered</button>
+        <button>🔗 Chain</button>
+        <button>📋 Copy</button>
+        <button>⬇️ .MD</button>
+        <button>↻ Retry</button>
+        <button>💾 Backup</button>
+        <button>📂 Restore</button>
+        <input type="file" id="importFile" accept=".json" style="display:none">
+      </div>
+    </div>
+
+    <div class="output-shell">
+      <div class="output-wrap" id="output" tabindex="0" aria-live="polite">OpenClaudia Venice edition.
+
+Zero-data-retention inference. Your key stays in localStorage and requests go straight from this tab to api.venice.ai.
+Panels are resizable — drag the divider on the left, drag the strip above the input box. A− / A / A+ scales text.
+🌐 toggles web search, 📜 toggles the Venice system prompt. Press ? for shortcuts.</div>
+      <button class="jump" id="jumpBtn">↓ Latest</button>
+    </div>
+
+    <div class="splitter-h" id="composerSplitter" role="separator" aria-orientation="horizontal" tabindex="0" aria-label="Resize input box"></div>
+
+    <div class="composer">
+      <textarea id="userInput" placeholder="Describe your product, target URL, campaign goal, or paste draft copy..."></textarea>
+      <div class="composer-side">
+        <button class="primary" id="runBtn">▶ Run Skill</button>
+        <button title="Clear">✕</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="brandModal"><div class="modal">
+  <h3>🏢 Persistent Brand Profile</h3>
+  <input type="text" id="brandName" placeholder="Brand / Product Name">
+  <input type="text" id="brandAudience" placeholder="Target Audience">
+  <input type="text" id="brandTone" placeholder="Brand Voice &amp; Tone">
+  <textarea id="brandNotes" placeholder="Value props, forbidden words, product context..."></textarea>
+  <div class="modal-actions"><button>Cancel</button><button class="primary">Save</button></div>
+</div></div>
+
+<div class="modal-backdrop" id="pipelineModal"><div class="modal">
+  <h3>🚀 3-Step Pipelines</h3>
+  <p class="hint">Chains three skills using the input box as the seed.</p>
+  <select id="pipelineSelect">
+    <option value="content_engine">Content Engine: SEO Audit → Blog Post → Social Plan</option>
+    <option value="launch_funnel">Launch Funnel: Positioning → Landing Page → Launch Email</option>
+    <option value="paid_growth">Paid Acquisition: Teardown → Ads → CRO Audit</option>
+  </select>
+  <div class="modal-actions"><button>Close</button><button class="primary">▶ Execute</button></div>
+</div></div>
+
+<div class="modal-backdrop" id="skillModal"><div class="modal">
+  <h3>✏️ SKILL.md Editor</h3>
+  <input type="text" id="editSkillName" placeholder="Skill Name">
+  <input type="text" id="editSkillCat" placeholder="Category">
+  <input type="text" id="editSkillDesc" placeholder="Short description">
+  <textarea id="editSkillPrompt" placeholder="System instructions..."></textarea>
+  <div class="modal-actions"><button>Cancel</button><button>+ Save as New</button><button class="primary">Update</button></div>
+</div></div>
+
+<div class="modal-backdrop" id="historyModal"><div class="modal">
+  <h3>📜 History</h3>
+  <div id="historyList" style="display:flex;flex-direction:column;gap:8px;"></div>
+  <div class="modal-actions"><button>Clear</button><button class="primary">Close</button></div>
+</div></div>
+
+<div class="modal-backdrop" id="helpModal"><div class="modal">
+  <h3>⌨️ Shortcuts</h3>
+  <p class="hint"><kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>Enter</kbd> run/stop · <kbd>Esc</kbd> close · <kbd>Alt</kbd>+arrows resize</p>
+  <p class="hint">Focus a divider and use arrow keys. Shift for larger steps.</p>
+  <div class="modal-actions"><button class="primary">Close</button></div>
+</div></div>
+

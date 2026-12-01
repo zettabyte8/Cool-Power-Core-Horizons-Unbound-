@@ -1,0 +1,9 @@
+Rules:
+
+1. **One owner per part.** No part has two active claims.
+2. **Leases expire.** After the TTL the part is free, and whoever picks it up must read
+   `WORK-LOG.md` for the abandoned entry before editing.
+3. **Append only.** Never rewrite or reorder the log. Newest entry at the bottom.
+4. **Release explicitly.** `## DONE <id>` or `## DROPPED <id> — reason`. A dropped lease
+   without a reason is treated as abandoned work, and the next agent must diff it.
+5. **Hand-off, don't patch over.** If you must stop mid-edit, write the state:

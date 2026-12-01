@@ -1,0 +1,17 @@
+{
+  "generated": "2026-12-01T00:00:00Z",
+  "app": "openclaudia-power-core-v5.html",
+  "build": { "parts": "build/parts/", "order": "build/parts.json", "command": "node build/build.mjs" },
+  "claims": [
+    { "id": "foundation", "agent": "deepseek", "scope": "foundation", "parts": ["all"], "state": "closed", "since": "2026-12-01T00:00:00Z" },
+    { "id": "todo-ingest", "agent": "deepseek", "scope": "todo-ingest", "parts": [], "state": "open", "since": "2026-12-01T00:00:00Z" }
+  ],
+  "open_work": [
+    { "id": "split-to-parts", "owner": null, "state": "handoff", "priority": 1,
+      "note": "split v5 into build/parts, verify byte-identical rebuild" },
+    { "id": "retarget-generator", "owner": null, "state": "handoff", "priority": 2,
+      "note": "build-providers.mjs currently targets venice template; retarget at v5 PROVIDERS array" },
+    { "id": "output-variance-doc", "owner": null, "state": "queued", "priority": 3,
+      "note": "from to-do.md, Prompts to run" }
+  ]
+}

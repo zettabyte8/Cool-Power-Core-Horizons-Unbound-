@@ -1,0 +1,92 @@
+
+
+<header>
+  <div class="brand">⚡ <span>OpenClaudia</span> Local <span class="badge-v">offline</span></div>
+  <div class="toolbar">
+    <select id="modelId" aria-label="Local model"></select>
+    <button title="Refresh models">↻</button>
+    <input type="text" id="baseUrl" value="http://localhost:11434" aria-label="Ollama base URL">
+    <label class="hint" for="temp">Temp</label>
+    <input type="number" id="temp" min="0" max="2" step="0.1" value="0.7" style="width:64px" aria-label="Temperature">
+    <button>🏢 Brand</button>
+    <button>📜 History</button>
+    <button>A−</button><button>A</button><button>A+</button>
+    <button>⤢</button>
+    <button>🌓</button>
+  </div>
+</header>
+
+<main>
+  <aside>
+    <input type="search" id="skillSearch" placeholder="Search skills...">
+    <select id="catFilter"></select>
+    <div class="skill-list" id="skillList"></div>
+    <button>✏️ Edit / Add SKILL.md</button>
+  </aside>
+  <div class="splitter" id="sideSplitter" role="separator" tabindex="0" aria-label="Resize sidebar"></div>
+
+  <section class="workspace">
+    <div class="subbar">
+      <div class="subbar-left">
+        <strong id="activeSkillTitle">SEO Content Audit</strong>
+        <span class="stats" id="wordStats"> · 0 words</span>
+        <span class="stats" id="timer"></span>
+      </div>
+      <div class="subbar-actions">
+        <button id="viewToggle">👁 Rendered</button>
+        <button>📋 Copy</button>
+        <button>⬇️ .MD</button>
+        <button>↻ Retry</button>
+      </div>
+    </div>
+
+    <div class="output-shell">
+      <div class="output-wrap" id="output" tabindex="0" aria-live="polite">OpenClaudia local edition. Nothing leaves this machine.
+
+1. Install Ollama and pull a model:  ollama pull llama3.2
+2. Press ↻ to load your local model list.
+3. Run a skill. No key, no account, no network.
+
+If the model list is empty, start Ollama and allow browser origins:
+   OLLAMA_ORIGINS="*" ollama serve</div>
+      <button class="jump" id="jumpBtn">↓ Latest</button>
+    </div>
+
+    <div class="splitter-h" id="composerSplitter" role="separator" tabindex="0" aria-label="Resize input box"></div>
+
+    <div class="composer">
+      <textarea id="userInput" placeholder="Describe your product, target URL, or paste draft copy..."></textarea>
+      <div class="composer-side">
+        <button class="primary" id="runBtn">▶ Run Skill</button>
+        <button>✕</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="brandModal"><div class="modal">
+  <h3>🏢 Brand Profile</h3>
+  <input type="text" id="brandName" placeholder="Brand / Product Name" style="width:100%">
+  <input type="text" id="brandAudience" placeholder="Target Audience" style="width:100%">
+  <input type="text" id="brandTone" placeholder="Brand Voice" style="width:100%">
+  <textarea id="brandNotes" placeholder="Context, value props, forbidden words..."></textarea>
+  <div class="modal-actions"><button>Cancel</button><button class="primary">Save</button></div>
+</div></div>
+
+<div class="modal-backdrop" id="skillModal"><div class="modal">
+  <h3>✏️ SKILL.md Editor</h3>
+  <input type="text" id="editSkillName" placeholder="Skill Name" style="width:100%">
+  <input type="text" id="editSkillCat" placeholder="Category" style="width:100%">
+  <input type="text" id="editSkillDesc" placeholder="Short description" style="width:100%">
+  <textarea id="editSkillPrompt" placeholder="System instructions..."></textarea>
+  <div class="modal-actions"><button>Cancel</button><button>+ New</button><button class="primary">Update</button></div>
+</div></div>
+
+<div class="modal-backdrop" id="historyModal"><div class="modal">
+  <h3>📜 History</h3>
+  <div id="historyList" style="display:flex;flex-direction:column;gap:8px;"></div>
+  <div class="modal-actions"><button>Clear</button><button class="primary">Close</button></div>
+</div></div>
+
+
+
