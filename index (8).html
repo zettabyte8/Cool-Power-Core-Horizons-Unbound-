@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https:; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Cool Power Core: Claudia Workspace v3</title>
+<style>
+:root{--bg:#fff;--fg:#1a1d21;--mut:#5b6470;--card:#f4f6f8;--line:#d8dde3;--acc:#0b6bcb;--ok:#1a7f4b;--bad:#b3261e;--warn:#9a6700}
+@media (prefers-color-scheme:dark){:root{--bg:#14171a;--fg:#e8ebee;--mut:#9aa4af;--card:#1e2328;--line:#2f363d;--acc:#5aa9ff;--ok:#4cc38a;--bad:#ff7b72;--warn:#e3b341}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:14px 18px;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:18px}
+header p{margin:2px 0 0;color:var(--mut);font-size:13px}
+nav{display:flex;gap:6px;padding:10px 18px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+nav button{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+nav button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+main{max-width:980px;margin:0 auto;padding:16px 18px 40px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}
+label{display:block;font-size:13px;color:var(--mut);margin:8px 0 3px}
+input,select,textarea{width:100%;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:7px 9px;font:inherit}
+textarea{min-height:90px;resize:vertical}
+button.b{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:7px 12px;cursor:pointer;margin:6px 6px 0 0}
+button.b.g{background:var(--card);color:var(--fg);border:1px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 180px}
+.pill{font-size:12px;padding:1px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}
+.done{color:var(--ok)}.error{color:var(--bad)}.running{color:var(--warn)}
+pre{white-space:pre-wrap;word-wrap:break-word;margin:8px 0 0;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace}
+.note{font-size:13px;color:var(--mut)}
+.warn{border-left:3px solid var(--warn);padding-left:10px}
+a{color:var(--acc)}
+</style>
+</head>
+<body>
+<header>
+<h1>Cool Power Core: Claudia Workspace</h1>
+<p>Run several AI agents on different tasks at once, with one shared brief so their work stays consistent. Runs only in your browser.</p>
+</header>
+<nav id="tabs"></nav>
+<main>
+
+<section id="t-setup">
+<div class="card warn"><b>Keys stay on your device.</b> Your API keys are sent only to the provider you choose. Never paste a key into a chat, a file, or the GitHub repository. Set a spending limit in each provider's dashboard.</div>
+<div id="provs"></div>
+<div class="card">
+<label><input type="checkbox" id="remember" style="width:auto"> Remember keys on this device (leave off on shared computers)</label>
+<button class="b g" id="clearKeys">Clear saved keys</button>
+<div class="note" id="setupMsg"></div>
+</div>
+<div class="card"><b>Why there is no "key fetcher"</b>
+<p class="note">A tool that gathers or creates keys on your behalf would have to hold your secrets and break provider rules. Instead, the <b>Setup guide</b> agent role walks you through each step, and the Test button checks that your key works. Venice also documents wallet-based and pay-per-request options: <a href="https://docs.venice.ai/guides/getting-started/generating-api-key.md" target="_blank" rel="noopener">Venice key guide</a>.</p>
+<p class="note">If a test fails with a network error, that provider may block direct browser calls. A small proxy server would be needed (ask Claudia for help with that).</p></div>
+</section>
+
+<section id="t-brief">
+<div class="card"><label for="brief">Shared project brief (every agent sees this; keep it short and true)</label>
+<textarea id="brief" style="min-height:200px"></textarea></div>
+<div class="card"><b>Projects</b> <span class="note">(a task can belong to one project; its agent sees that project's notes)</span>
+<div id="projs"></div>
+<div class="row"><input id="pjName" placeholder="New project name"><button class="b" id="pjAdd" style="flex:0 0 auto">Add project</button></div></div>
+<div class="card"><b>Decisions log</b> <span class="note">(agents must stay consistent with these)</span>
+<div class="row"><input id="decIn" placeholder="Add a decision, e.g. 'The coin makes no return promises.'"><button class="b" id="decAdd" style="flex:0 0 auto">Add</button></div>
+<div id="decs"></div></div>
+</section>
+
+<section id="t-agents">
+<div class="card"><b>Add an agent</b>
+<div class="row">
+<div><label>Name</label><input id="agName" placeholder="e.g. Engineer-1"></div>
+<div><label>Role</label><select id="agRole"></select></div>
+<div><label>Provider</label><select id="agProv"></select></div>
+<div><label>Model</label><input id="agModel" list="models-anthropic" placeholder="Click Load models first"></div>
+</div>
+<button class="b" id="agAdd">Add agent</button>
+<button class="b g" id="loadModels">Load models for this provider</button>
+<datalist id="models-anthropic"></datalist><datalist id="models-venice"></datalist><datalist id="models-custom"></datalist>
+</div>
+<div class="card"><b>Ready-made teams</b>
+<p class="note">Adds agents and starter tasks. Tasks with [PASTE ... HERE] need your text added on the Tasks tab before you run them.</p>
+<div class="row"><div><label>Provider for these agents</label><select id="tmProv"></select></div><div><label>Model</label><input id="tmModel" list="models-anthropic" placeholder="Click Load models, then pick one"></div></div>
+<div id="teams"></div></div>
+<div id="agents"></div>
+</section>
+
+<section id="t-tasks">
+<div class="card"><b>New task</b>
+<div class="row"><div><label>Title</label><input id="tkTitle"></div><div><label>Agent</label><select id="tkAgent"></select></div><div><label>Project</label><select id="tkProj"></select></div></div>
+<label>Instructions</label><textarea id="tkPrompt"></textarea>
+<label><input type="checkbox" id="tkShare" style="width:auto" checked> Show this agent the finished work of the others (helps consistency)</label>
+<button class="b" id="tkAdd">Add task</button></div>
+<div class="card"><button class="b" id="runAll">Run all pending tasks</button>
+<label style="display:inline">Agents at once: <select id="limit" style="width:auto"><option>1</option><option>2</option><option selected>3</option><option>5</option></select></label>
+<button class="b g" id="review">Reviewer check of all results</button>
+<button class="b g" id="export">Export session (.md)</button></div>
+<div class="card"><b>Reviewer report</b><pre id="reviewOut">(none yet)</pre></div>
+<div id="tasks"></div>
+</section>
+
+<p class="note" style="margin-top:24px">AI output is a draft. Check numbers, legal points, and safety claims with qualified people before relying on them.</p>
+</main>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const el=(t,p,...k)=>{const e=document.createElement(t);if(p)Object.assign(e,p);k.forEach(x=>e.append(x));return e};
+const uid=()=>Math.random().toString(36).slice(2,9);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+const PROV={
+  anthropic:{label:"Anthropic (Claude)",base:"https://api.anthropic.com/v1",keyUrl:"https://console.anthropic.com/settings/keys"},
+  venice:{label:"Venice",base:"https://api.venice.ai/api/v1",keyUrl:"https://venice.ai/settings/api"},
+  custom:{label:"Custom (OpenAI-compatible)",base:"",keyUrl:""}
+};
+
+const RULES='Rules: never present modelled numbers as measured; state assumptions and show arithmetic; never promise financial returns or guaranteed value; do not use the words "audited" or "verified" unless an independent party did so; flag uncertainty and safety risks plainly.';
+const ROLES={
+  assistant:{label:"Assistant",prompt:"You are a quirky, warm personal assistant who is doing her best to be professional. Keep answers organized and short, and flag anything you are unsure of so the reviewer can double-check."},
+  reviewer:{label:"Reviewer",prompt:"You are the careful executive reviewer. You double-check other agents' work for contradictions, errors, overclaims, safety and legal risks, and say clearly what to fix."},
+  researcher:{label:"Researcher",prompt:"You research and summarize. Separate facts from guesses, name sources the user can check, and say so if you cannot browse."},
+  engineer:{label:"Engineer",prompt:"You are an engineering analyst. Use units, check energy balances, show arithmetic, sanity-check claims, and say what needs to be measured."},
+  writer:{label:"Writer",prompt:"You write clear documents in plain language that match the project brief."},
+  setup:{label:"Setup guide (key helper)",prompt:"You help non-technical people get and safely use API keys for AI providers. Give short numbered steps with the provider's official key page. You cannot see, collect, store or create keys. Never ask the user to paste a key into the chat. Remind them to set spending limits and keep keys private."},
+  security:{label:"Contract security reviewer",prompt:"You review smart contracts for security flaws: decimals, reentrancy, oracle trust, admin powers, accounting, liquidity. Give severity and a concrete fix for each issue. You are not a substitute for a professional audit."},
+  risk:{label:"Legal and claims checker",prompt:"You spot legal, regulatory and consumer-protection risks and misleading claims in project documents. You are not a lawyer; list the questions to take to a qualified attorney."},
+  ops:{label:"Operations planner",prompt:"You plan company operations: entity options, approval limits, bookkeeping, compliance calendars and hiring plans. You are not a lawyer or accountant; list questions for them. Design so accountable humans sign off on money, legal and safety decisions."},
+  designer:{label:"Game designer",prompt:"You design game mechanics, quests and NPC dialogue. Keep it fun, label simulated data as simulation, avoid mocking real people or groups, and never promote the coin or promise returns."}
+};
+const TEAMS=[
+  {name:"Coin and contracts",about:"Security review, promises-and-risks check, and funding paths compared with a token.",
+   agents:[["Atlas","security"],["Lex","risk"]],
+   tasks:[["Security review of the coin contract","Atlas","Review the smart contract pasted below for security flaws: decimals handling, reentrancy, oracle trust, admin powers, accounting, redemption liquidity. Give severity and a fix for each. Say plainly that this does not replace a professional audit.\n\n[PASTE CONTRACT HERE]","Crypto coin (CPC)"],
+          ["Coin text: promises and risks","Lex","Review the text pasted below. List every promise of gains, guaranteed or rising value, and any 'lossless' or 'stabilize the economy' claim, and rewrite each as an honest statement. Then list questions to ask a securities attorney.\n\n[PASTE TEXT HERE]","Crypto coin (CPC)"],
+          ["Funding paths compared with a token","Lex","Compare ways to fund an early-stage clean-technology invention: grants (for example SBIR/STTR, DOE, EPA), regulated crowdfunding, angel investors with counsel, licensing, and a token. For each give effort, legal risk, and typical requirements. Say what to verify with a qualified attorney. Say which sources you could not verify.","Crypto coin (CPC)"]]},
+  {name:"Game (Horizons Unbound)",about:"Quests, plus clear on-screen notices that game numbers are simulated.",
+   agents:[["Pixel","designer"],["Quill","writer"]],
+   tasks:[["Five quests for the V3 Freeplay variant","Pixel","Design five short quests for the CPC Horizons Unbound Freeplay variant. Each needs a goal, steps, a reward, and one line of in-game text. Keep it fun, label any simulated numbers as simulation, and never mention the coin or returns.","Educational game"],
+          ["On-screen disclosure strings","Quill","Write short on-screen labels and a one-paragraph notice saying the game's dividends, prices and tickers are simulated, the technology is modelled and not yet built, and nothing in the game is financial advice.","Educational game"]]},
+  {name:"Engineering and docs",about:"Checks the Rev 6.5 numbers and compares airflow with real air purifiers.",
+   agents:[["Watt","engineer"],["Scout","researcher"]],
+   tasks:[["Check the net-output table","Watt","Check the Rev 6.5 net-output table against energy balances: 180 L/min air, toluene at about 3.9 MJ/mol, engine efficiency 25 to 37 percent, 220 W engine-mode draw. Show the arithmetic, flag anything that does not add up, and say what must be measured.","Cool Power Core: core technology"],
+          ["Clean-air delivery rate comparison","Scout","Compare the device's airflow of 180 L/min with typical room air purifiers and explain what clean-air delivery rate means for a 30 cubic meter room. List sources the user can check, and say if you could not verify something.","Cool Power Core: core technology"]]},
+  {name:"Company and operations",about:"Low-touch company structure, hiring triggers, and an IP and patent checklist.",
+   agents:[["Ledger","ops"],["Lex","risk"]],
+   tasks:[["Low-touch company structure options","Ledger","Propose options for structuring the company so the founder's time is needed mainly for approvals. Cover entity type, who is legally accountable, approval limits for spending, bookkeeping and tax delegation, a registered agent, and what can be automated versus what needs a person. List questions for an attorney and an accountant. Be explicit that an AI cannot hold legal responsibility.","Low-touch company structure"],
+          ["Hiring triggers and first roles","Ledger","Define a measurable trigger for when income justifies hiring (for example months of expenses covered by recurring revenue). Propose the first three roles, rough scope, and whether each should be contractor or employee. List what to check with an accountant.","Hiring"],
+          ["IP and patent checklist","Lex","List the steps to protect and organize the intellectual property: provisional patent timing after public disclosure, assigning inventions to the company, license choice and conflicts, trademark, and false 'patent pending' claims. List questions for a patent attorney.","The company"]]}
+];
+function addTeam(t){
+  const prov=$("#tmProv").value,model=$("#tmModel").value.trim();
+  t.agents.forEach(x=>{if(!S.agents.some(a=>a.name===x[0]))S.agents.push({id:uid(),name:x[0],role:x[1],provider:prov,model:model})});
+  t.tasks.forEach(x=>{
+    const a=S.agents.find(y=>y.name===x[1]),pr=S.projects.find(y=>y.name===x[3]);
+    if(a&&!S.tasks.some(k=>k.title===x[0]))S.tasks.push({id:uid(),title:x[0],prompt:x[2],agentId:a.id,projectId:pr?pr.id:"",share:true,status:"todo",output:""});
+  });
+  save();render();
+}
+function renderTeams(){
+  $("#tmProv").replaceChildren(...Object.keys(PROV).map(k=>el("option",{value:k,textContent:PROV[k].label})));
+  $("#tmProv").onchange=()=>$("#tmModel").setAttribute("list","models-"+$("#tmProv").value);
+  $("#tmModel").value=(S.agents.find(a=>a.model)||{}).model||"";
+  const box=$("#teams");box.replaceChildren();
+  TEAMS.forEach(t=>{
+    const c=el("div",{className:"row",style:"align-items:center;margin-top:8px"});
+    c.append(el("div",{style:"flex:1 1 320px"},el("b",{textContent:t.name}),el("div",{className:"note",textContent:t.about})));
+    const b=el("button",{className:"b",textContent:"Add team + starter tasks",style:"flex:0 0 auto"});b.onclick=()=>addTeam(t);c.append(b);box.append(c);
+  });
+}
+
+const KS="cpc-claudia-keys-v1", LS="cpc-claudia-v1";
+const DEFAULT_BRIEF="Project: Cool Power Core (CPC), designed by Thomas G. Coleman.\nStatus: modelled, unmeasured (Rev 6.5). Open gates: FT-19, G1, M1-M4.\nPurpose: air and water remediation. Engine mode pays for itself only above roughly 2,000 ppm toluene.\nCoin: a floating-value basket token. Its value can fall. No return promises. Any investment offering needs a securities attorney first.\nGame (Horizons Unbound): a simulation. Label simulated numbers clearly.";
+const PROJECTS=()=>[
+  ["Cool Power Core: core technology","Rev 6.5 is the current design. Modelled, unmeasured. Open gates: FT-19, G1, M1-M4."],
+  ["Uses for the core","Candidate uses: air and water remediation, engine exhaust, industrial streams, life support, wearables. Every use is a concept until measured."],
+  ["Educational game","CPC Horizons Unbound teaches how the technology works and how to use it. Simulation only; label simulated numbers."],
+  ["Crypto coin (CPC)","Floating-value basket token. The V7 draft is unaudited. Value can fall. No return promises. Needs legal review before any sale."],
+  ["Claudia web interface","Browser-only multi-agent workspace. Keys stay on the user's device."],
+  ["The company","Cool Power Core technology systems company. Entity status, IP assignment and patent filing are still open."],
+  ["Hiring","Hire help once an income source exists. Define the trigger and the first roles."],
+  ["Low-touch company structure","Goal: the founder is needed only for approvals. AI drafts, accountable people act, and a human signs off on money, legal and safety decisions."]
+].map(x=>({id:uid(),name:x[0],brief:x[1]}));
+const defaults=()=>({brief:DEFAULT_BRIEF,projects:PROJECTS(),decisions:[],counter:0,custom:{base:""},
+  agents:[{id:uid(),name:"Claudia",role:"assistant",provider:"anthropic",model:""},{id:uid(),name:"Athena-01",role:"reviewer",provider:"anthropic",model:""}],
+  tasks:[]});
+let S;
+try{S=Object.assign(defaults(),JSON.parse(localStorage.getItem(LS)||"{}"))}catch(e){S=defaults()}
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
+
+function getKeys(){try{return JSON.parse(sessionStorage.getItem(KS)||localStorage.getItem(KS)||"{}")}catch(e){return {}}}
+function setKeys(k){
+  const store=$("#remember").checked?localStorage:sessionStorage;
+  try{localStorage.removeItem(KS);sessionStorage.removeItem(KS);store.setItem(KS,JSON.stringify(k))}catch(e){}
+}
+const projName=id=>{const p=S.projects.find(x=>x.id===id);return p?" | project: "+p.name:""};
+const agentName=id=>(S.agents.find(a=>a.id===id)||{name:"(none)"}).name;
+const baseOf=p=>(p==="custom"?S.custom.base:PROV[p].base).replace(/\/$/,"");
+const errText=(d,res)=>{const e=d&&d.error;return (typeof e==="string"?e:e&&e.message)||(res.status+" "+res.statusText)};
+
+async function callLLM(agent,system,user){
+  const key=getKeys()[agent.provider],p=agent.provider;
+  if(!key)throw new Error("No API key for "+PROV[p].label+". Open the Setup tab.");
+  if(!agent.model)throw new Error("Choose a model for "+agent.name+" (Agents tab).");
+  for(let attempt=0;;attempt++){
+    let res;
+    if(p==="anthropic"){
+      res=await fetch(PROV.anthropic.base+"/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},body:JSON.stringify({model:agent.model,max_tokens:2000,system:system,messages:[{role:"user",content:user}]})});
+    }else{
+      if(!baseOf(p))throw new Error("Enter the custom provider's base URL in Setup.");
+      res=await fetch(baseOf(p)+"/chat/completions",{method:"POST",headers:{"content-type":"application/json","authorization":"Bearer "+key},body:JSON.stringify({model:agent.model,messages:[{role:"system",content:system},{role:"user",content:user}]})});
+    }
+    if((res.status===429||res.status>=500)&&attempt<2){await sleep(1500*(attempt+1)*(attempt+1));continue}
+    const d=await res.json().catch(()=>({}));
+    if(!res.ok)throw new Error(errText(d,res));
+    return p==="anthropic"?(d.content||[]).map(c=>c.text||"").join(""):((d.choices&&d.choices[0]&&d.choices[0].message&&d.choices[0].message.content)||"");
+  }
+}
+
+async function loadModels(p){
+  const key=getKeys()[p];
+  if(!key)throw new Error("Add a "+PROV[p].label+" key in Setup first.");
+  let res;
+  if(p==="anthropic")res=await fetch(PROV.anthropic.base+"/models?limit=100",{headers:{"x-api-key":key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"}});
+  else{if(!baseOf(p))throw new Error("Enter a base URL first.");res=await fetch(baseOf(p)+"/models",{headers:{authorization:"Bearer "+key}})}
+  const d=await res.json().catch(()=>({}));
+  if(!res.ok)throw new Error(errText(d,res));
+  const ids=(d.data||[]).map(m=>m.id).filter(Boolean);
+  $("#models-"+p).replaceChildren(...ids.map(id=>el("option",{value:id})));
+  return ids.length;
+}
+const netHint=e=>e instanceof TypeError?" (network or CORS: this provider may block direct browser calls)":"";
+
+function systemFor(a,pid){
+  const dec=S.decisions.map((d,i)=>(i+1)+". "+d.text).join("\n")||"(none yet)";
+  return ROLES[a.role].prompt+'\nYou are "'+a.name+'".\n\n'+RULES+"\n\nSHARED PROJECT BRIEF (authoritative; stay consistent with it):\n"+S.brief+(pid&&S.projects.find(p=>p.id===pid)?"\n\nTHIS PROJECT ("+S.projects.find(p=>p.id===pid).name+"):\n"+S.projects.find(p=>p.id===pid).brief:"")+"\n\nDECISIONS LOG (latest last):\n"+dec;
+}
+
+async function runTask(t){
+  const a=S.agents.find(x=>x.id===t.agentId);
+  if(!a){t.status="error";t.output="Assign an agent first.";save();render();return}
+  t.status="running";render();
+  let user=t.prompt;
+  if(t.share){
+    const others=S.tasks.filter(o=>o.id!==t.id&&o.status==="done"&&(!t.projectId||o.projectId===t.projectId)).map(o=>"["+o.title+" by "+agentName(o.agentId)+"] "+o.output.slice(0,1200)).join("\n\n");
+    if(others)user+="\n\nOTHER AGENTS' COMPLETED WORK (stay consistent with it; flag conflicts):\n"+others;
+  }
+  try{t.output=await callLLM(a,systemFor(a,t.projectId),user);t.status="done"}
+  catch(e){t.output="Error: "+e.message+netHint(e);t.status="error"}
+  save();render();
+}
+async function runAll(){
+  const q=S.tasks.filter(t=>t.status==="todo"||t.status==="error");
+  const n=Math.min(+$("#limit").value||3,q.length);let i=0;
+  await Promise.all(Array.from({length:n},async()=>{while(i<q.length){await runTask(q[i++])}}));
+}
+async function reviewAll(){
+  const a=S.agents.find(x=>x.role==="reviewer");
+  const done=S.tasks.filter(t=>t.status==="done");
+  if(!a){$("#reviewOut").textContent="Add a Reviewer agent first.";return}
+  if(!done.length){$("#reviewOut").textContent="Run some tasks first.";return}
+  const user="Review these outputs for consistency with the brief and with each other. List: (1) contradictions between outputs, (2) conflicts with the brief or decisions, (3) overclaims or unsupported numbers, (4) financial-return promises or misuse of 'audited'/'verified', (5) safety issues, (6) decisions worth adding to the log.\n\n"+done.map(t=>"### "+t.title+" (by "+agentName(t.agentId)+")\n"+t.output).join("\n\n");
+  $("#reviewOut").textContent="Reviewing...";
+  try{$("#reviewOut").textContent=await callLLM(a,systemFor(a),user)}
+  catch(e){$("#reviewOut").textContent="Error: "+e.message+netHint(e)}
+}
+function exportMd(){
+  S.counter=(S.counter||0)+1;
+  const d=new Date().toISOString().slice(0,10),name="claudia-session-"+d+"-v"+S.counter+".md";
+  const lines=["# Claudia session "+d+" (v"+S.counter+")","","## Project brief",S.brief,"","## Decisions log"].concat(S.decisions.map((x,i)=>(i+1)+". "+x.text),["","## Tasks"]);
+  S.tasks.forEach(t=>lines.push("### "+t.title,"Agent: "+agentName(t.agentId)+" | Status: "+t.status+projName(t.projectId),"","**Instructions:** "+t.prompt,"",t.output||"(no output)",""));
+  lines.push("## Last reviewer report",$("#reviewOut").textContent);
+  const a=el("a",{href:URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/markdown"})),download:name});
+  document.body.append(a);a.click();a.remove();save();
+}
+
+function renderProvs(){
+  const keys=getKeys(),box=$("#provs");box.replaceChildren();
+  Object.keys(PROV).forEach(p=>{
+    const c=el("div",{className:"card"});
+    c.append(el("b",{textContent:PROV[p].label}));
+    if(p==="custom"){
+      c.append(el("label",{textContent:"Base URL (ends before /chat/completions)"}));
+      const u=el("input",{value:S.custom.base,placeholder:"https://example.com/v1"});
+      u.oninput=()=>{S.custom.base=u.value.trim();save()};c.append(u);
+    }
+    c.append(el("label",{textContent:"API key"}));
+    const k=el("input",{type:"password",value:keys[p]||"",autocomplete:"off",placeholder:"Paste key here (stays in this browser)"});
+    k.oninput=()=>{const all=getKeys();all[p]=k.value.trim();setKeys(all)};c.append(k);
+    const msg=el("div",{className:"note"});
+    const test=el("button",{className:"b",textContent:"Test key"});
+    test.onclick=async()=>{msg.textContent="Testing...";try{msg.textContent="Key works. "+(await loadModels(p))+" models available."}catch(e){msg.textContent="Failed: "+e.message+netHint(e)}};
+    c.append(test);
+    if(PROV[p].keyUrl)c.append(el("a",{href:PROV[p].keyUrl,target:"_blank",rel:"noopener",textContent:"Open the official key page"}));
+    c.append(msg);box.append(c);
+  });
+}
+function renderAgents(){
+  const box=$("#agents");box.replaceChildren();
+  S.agents.forEach(a=>{
+    const c=el("div",{className:"card"});
+    c.append(el("b",{textContent:a.name+" "}),el("span",{className:"pill",textContent:ROLES[a.role].label+" | "+PROV[a.provider].label}));
+    c.append(el("label",{textContent:"Model"}));
+    const m=el("input",{value:a.model,placeholder:"Click Load models, then pick one"});
+    m.setAttribute("list","models-"+a.provider);m.oninput=()=>{a.model=m.value.trim();save()};c.append(m);
+    const del=el("button",{className:"b g",textContent:"Remove"});
+    del.onclick=()=>{S.agents=S.agents.filter(x=>x!==a);save();render()};c.append(del);
+    box.append(c);
+  });
+  const sel=$("#tkAgent"),cur=sel.value;sel.replaceChildren(...S.agents.map(a=>el("option",{value:a.id,textContent:a.name+" ("+ROLES[a.role].label+")"})));
+  if(cur)sel.value=cur;
+}
+function renderDecisions(){
+  const box=$("#decs");box.replaceChildren();
+  S.decisions.forEach((d,i)=>{
+    const r=el("div",{className:"row",style:"align-items:center"});
+    r.append(el("div",{textContent:(i+1)+". "+d.text,style:"flex:1 1 300px"}));
+    const x=el("button",{className:"b g",textContent:"Remove",style:"flex:0 0 auto"});
+    x.onclick=()=>{S.decisions.splice(i,1);save();render()};r.append(x);box.append(r);
+  });
+}
+function renderTasks(){
+  const box=$("#tasks");box.replaceChildren();
+  S.tasks.forEach(t=>{
+    const c=el("div",{className:"card"});
+    c.append(el("b",{textContent:t.title+" "}),el("span",{className:"pill "+t.status,textContent:t.status}),el("span",{className:"note",textContent:"  agent: "+agentName(t.agentId)+projName(t.projectId)}));
+    const ta=el("textarea",{value:t.prompt});ta.oninput=()=>{t.prompt=ta.value;save()};c.append(ta);
+    if(t.output)c.append(el("pre",{textContent:t.output}));
+    const run=el("button",{className:"b",textContent:t.status==="done"?"Run again":"Run"});run.onclick=()=>runTask(t);
+    const log=el("button",{className:"b g",textContent:"Add a decision from this"});
+    log.onclick=()=>{const v=prompt("Decision to log (edit as needed):",(t.output||"").slice(0,200));if(v&&v.trim()){S.decisions.push({text:v.trim()});save();render()}};
+    const del=el("button",{className:"b g",textContent:"Delete"});del.onclick=()=>{S.tasks=S.tasks.filter(x=>x!==t);save();render()};
+    c.append(run,log,del);box.append(c);
+  });
+}
+function renderProjects(){
+  const box=$("#projs");box.replaceChildren();
+  S.projects.forEach(p=>{
+    const c=el("div",{style:"margin:8px 0"});
+    c.append(el("b",{textContent:p.name}));
+    const ta=el("textarea",{value:p.brief,style:"min-height:56px"});ta.oninput=()=>{p.brief=ta.value;save()};c.append(ta);
+    const del=el("button",{className:"b g",textContent:"Remove project"});
+    del.onclick=()=>{S.projects=S.projects.filter(x=>x!==p);S.tasks.forEach(t=>{if(t.projectId===p.id)t.projectId=""});save();renderProjects();render()};
+    c.append(del);box.append(c);
+  });
+  const sel=$("#tkProj"),cur=sel.value;
+  sel.replaceChildren(el("option",{value:"",textContent:"(no project)"}),...S.projects.map(p=>el("option",{value:p.id,textContent:p.name})));
+  sel.value=cur;
+}
+function render(){renderAgents();renderDecisions();renderTasks()}
+
+const TABS=[["setup","1. Setup"],["brief","2. Brief"],["agents","3. Agents"],["tasks","4. Tasks"]];
+function show(id){
+  TABS.forEach(([k])=>{$("#t-"+k).classList.toggle("on",k===id)});
+  [...$("#tabs").children].forEach((b,i)=>b.classList.toggle("on",TABS[i][0]===id));
+}
+TABS.forEach(([k,l])=>{const b=el("button",{textContent:l});b.onclick=()=>show(k);$("#tabs").append(b)});
+$("#agRole").replaceChildren(...Object.keys(ROLES).map(k=>el("option",{value:k,textContent:ROLES[k].label})));
+$("#agProv").replaceChildren(...Object.keys(PROV).map(k=>el("option",{value:k,textContent:PROV[k].label})));
+$("#agProv").onchange=()=>$("#agModel").setAttribute("list","models-"+$("#agProv").value);
+$("#brief").value=S.brief;$("#brief").oninput=()=>{S.brief=$("#brief").value;save()};
+$("#remember").checked=!!localStorage.getItem(KS);
+$("#remember").onchange=()=>setKeys(getKeys());
+$("#clearKeys").onclick=()=>{localStorage.removeItem(KS);sessionStorage.removeItem(KS);renderProvs();$("#setupMsg").textContent="Saved keys cleared."};
+$("#decAdd").onclick=()=>{const v=$("#decIn").value.trim();if(v){S.decisions.push({text:v});$("#decIn").value="";save();render()}};
+$("#agAdd").onclick=()=>{const n=$("#agName").value.trim();if(!n)return;S.agents.push({id:uid(),name:n,role:$("#agRole").value,provider:$("#agProv").value,model:$("#agModel").value.trim()});$("#agName").value="";$("#agModel").value="";save();render()};
+$("#loadModels").onclick=async()=>{const p=$("#agProv").value;try{const n=await loadModels(p);alert(n+" models loaded. Click the Model box to pick one.")}catch(e){alert("Could not load models: "+e.message+netHint(e))}};
+$("#tkAdd").onclick=()=>{const t=$("#tkTitle").value.trim(),p=$("#tkPrompt").value.trim();if(!t||!p||!$("#tkAgent").value)return;S.tasks.push({id:uid(),title:t,prompt:p,agentId:$("#tkAgent").value,projectId:$("#tkProj").value,share:$("#tkShare").checked,status:"todo",output:""});$("#tkTitle").value="";$("#tkPrompt").value="";save();render()};
+$("#pjAdd").onclick=()=>{const n=$("#pjName").value.trim();if(n){S.projects.push({id:uid(),name:n,brief:""});$("#pjName").value="";save();renderProjects()}};
+$("#runAll").onclick=runAll;$("#review").onclick=reviewAll;$("#export").onclick=exportMd;
+S.tasks.forEach(t=>{if(t.status==="running")t.status="todo"});
+renderProvs();renderProjects();renderTeams();render();show("setup");
+</script>
+</body>
+</html>
