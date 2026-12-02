@@ -39,6 +39,8 @@ Use the media I provided on Facebook and as url's - the games free so I should b
 
 In the non educational versions of the game that are just for entertainment part of the background World-Building storyline is the majority of conspiracies are real
 
+In non educational versions of cpc horizons unbound give NPCs + ai's the ability to make choices
+
 -- 
 
 CPC Coin:
@@ -126,6 +128,10 @@ Add to Claudia Multi ai web browser interface the agent rolls (game = cool power
 
 The cool power core Claudia Multi ai web browser interface is enduse is intended for anyone and everyone to use so other than the name it shouldn't have any cool power core technology systems information embedded within it or it's agent roles - the cool power core specific agents and information should be a separate injectable for the version of the Claudia web interface I use 
 
+In v4.1 of Claudia web interface some elements to Small to be easily read and the scroll for the section occupies the same space as full page scroll so when trying to scroll the sub element the entire page ends up scrolling - fix
+
+Add patent specialist to agent roles in Cool Power Core Claudia Web Interface
+
 --
 
 People for cool power core company to hire for r&d:
@@ -196,6 +202,8 @@ Joker - social commentary - https://www.facebook.com/profile.php?id=615874184006
 X22report - news
 
 Kill Tony - comedy - https://m.youtube.com/@KillTony
+
+Chaotic collective - Conspiracy theories - social commentary - https://www.facebook.com/profile.php?id=61575114700826
 
 --
 
