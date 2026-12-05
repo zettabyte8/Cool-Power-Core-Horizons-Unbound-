@@ -1,0 +1,40 @@
+UPLOAD REQUEST · next tranche
+
+Priority order. Stop when the tranche is exhausted; do not skip ahead.
+
+1. Base session archive — highest priority
+The archive that predates the split. Mk0 through Mk3.1 are not in the
+horizons-unbound tree, so the baseline is currently reconstructed from the
+standalone Mk1–Mk3.5 files, which is why defect 1 was found late. The base
+archive almost certainly holds Mk0's own derivation.
+
+2. mk4-4 source in full
+Only the QA portal page has been read. The portal shows the −47.0 W baseline
+and the patent/build split but not the derivation behind either. Send the
+mk4-4 document itself, not the portal.
+
+3. Mk5 through Mk11.3
+If the whole run is too large, send the INDEX for the range plus one document
+per version, and say which version is the actual finale. Mk4.4 is not it.
+
+4. Patent text or claims draft
+The divergence note needs the claims to be checkable. Without it the note is
+an assertion.
+
+5. Raw bench and HILrecords
+Specifically HIL-05 and FT-19. QA-07 needs an independent measurement before
+it can be called anything other than predicted.
+
+6. Mk1's own QA-07 source table
+If QA-07 was ever computed rather than inherited, the computation is in the
+Mk1 folder.
+
+Format
+.md first. .xlsx is fine for the two data files and parses cleanly. PDFs only
+when nothing else exists, and say so, because they cost a pass to read.
+
+If a file is rejected as an unsupported type, mask it and note the mask in the
+filename rather than dropping it — the mask is recoverable, a missing
+file is
+not.
+
