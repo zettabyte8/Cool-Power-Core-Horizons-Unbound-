@@ -1,0 +1,11 @@
+Feature_ID,Subsystem_ID,Geometric_Feature,Angle_Degrees,Tolerance_Degrees,Fluidic_or_Thermodynamic_Purpose
+ANG-01,SUB-01,Intake Bellmouth Entry Taper,21.0,0.5,Minimizes inlet vena contracta losses during passive fan-off draft
+ANG-02,SUB-03,Venturi Convergent Cone Half-Angle,21.0,0.2,Accelerates saturated mixture into sub-atmospheric throat
+ANG-03,SUB-03,Venturi Divergent Diffuser Half-Angle,7.0,0.2,Maximizes cavitation bubble collapse without boundary separation
+ANG-04,SUB-04,NTP Helical Swirl Vane Axial Pitch,30.0,0.5,Increases plasma radical residence time by 2.4x
+ANG-05,SUB-04,NTP Helical Swirl Vane Radial Cup,12.0,0.5,Distributes cold-steam mist uniformly across dielectric gap
+ANG-06,SUB-05,FPOP Scavenging Intake Port Entry,45.0,0.3,Establishes uniflow loop scavenging in combustion cylinder
+ANG-07,SUB-09,Thermal Splitter High-Heat Branch,25.0,0.5,Routes hot core exhaust back to intake mixer and 90C reservoir
+ANG-08,SUB-09,Thermal Splitter Low-Heat Branch,15.0,0.5,Directs cooler vapor boundary layer into condenser matrix
+ANG-09,SUB-10,Condenser Drainage Fin Slope,32.0,1.0,Accelerates gravity-driven dropwise water shedding
+ANG-10,SUB-11,Exhaust Ion Polisher Louver Angle,18.0,0.5,Captures sub-micron aerosols at <15 Pa pressure drop

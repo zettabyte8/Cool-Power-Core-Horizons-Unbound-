@@ -1,0 +1,11 @@
+Angle_ID,Subsystem_ID,Geometric_Feature,Invariant_Angle_Deg,Tolerance_Deg,Engineering_Function
+ANG-01,SUB-01,Intake Bellmouth Entry Taper,21.0,0.3,Minimizes vena contracta inlet loss during zero-fan passive draft
+ANG-02,SUB-04,Venturi Cavitation Convergent Half-Angle,21.0,0.2,Accelerates humidified mixture into sub-atmospheric throat velocity
+ANG-03,SUB-04,Venturi Cavitation Divergent Diffuser Half-Angle,7.0,0.2,Maximizes cavitation bubble implosion without boundary-layer separation
+ANG-04,SUB-05,NTP Chamber Helical Swirl Vane Axial Pitch,30.0,0.4,Extends radical residence time by 2.4x inside plasma discharge
+ANG-05,SUB-05,NTP Chamber Helical Swirl Vane Radial Cup,12.0,0.4,Distributes cold-steam mist uniformly across dielectric wall
+ANG-06,SUB-06,FPOP Scavenging Intake Port Tangential Entry,45.0,0.3,Establishes uniflow swirl scavenging to clear exhaust gases
+ANG-07,SUB-11,Thermal Splitter High-Heat Bifurcation Branch,25.0,0.4,Directs hot core exhaust back to intake mixer & 90C reservoir
+ANG-08,SUB-11,Thermal Splitter Low-Heat Bifurcation Branch,15.0,0.4,Routes cooler water-rich boundary gas into condenser matrix
+ANG-09,SUB-13,Condenser Drainage Fin Downward Inclination,32.0,0.5,Accelerates gravity shedding of droplets on graphene surface
+ANG-10,SUB-15,Exhaust Ion Polisher Grid Louver Angle,18.0,0.4,Maximizes sub-micron particulate capture at <15 Pa backpressure
